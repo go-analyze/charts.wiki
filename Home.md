@@ -1,6 +1,6 @@
 Welcome to the `go-analyze/charts` wiki!
 
-This wiki serves as a complement to the **[README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts)** documentation. If you're looking for a solution for generating charts within Go, start with our [README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts) and if you want to understand our [examples](https://github.com/go-analyze/charts/tree/main/examples) in more detail check out [Examples Explained](https://github.com/go-analyze/charts/wiki/Examples-Explained).
+This wiki serves as a complement to the **[README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts)** documentation. If you're looking for a solution for generating charts within Go, start with our [README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts) and if you want to see specific chart configuration and implementations, check out our [examples](https://github.com/go-analyze/charts/tree/main/examples).
 
 #### API Migration Guides
 
