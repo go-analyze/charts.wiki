@@ -82,6 +82,9 @@ Below are the key changes you need to know to migrate your existing code. They a
 2. **LabelOffset**
    - `LabelOffset` was a `Box` that only respected `Top` and `Left`. Now it’s a more intuitive `OffsetInt` struct, reflecting only the fields actually used (`Top`, `Left`) (see PR [#9](https://github.com/go-analyze/charts/pull/9)).
 
+3. **Horizontal Legend Without Title Behavior** (see PR [#25](https://github.com/go-analyze/charts/pull/25))
+  - If there is a legend but no title, `vicanso/go‐charts` will overlap the legend with the chart data. By default we now space the chart below the legend, unless the `LegendOption.OverlayChart` is set to `*true`. If you preferred the prior behavior you should set this option.
+
 ### Removing Helper Constructors
 
 - The functions `NewLegendOption`, `NewXAxisOption`, and `NewYAxisOptions` have been removed (see PR [#20](https://github.com/go-analyze/charts/pull/20)). Structs are now created directly:
