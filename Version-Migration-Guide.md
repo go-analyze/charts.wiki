@@ -1,5 +1,13 @@
 This page serves as the migration guide of how to update between `go-analyze/charts` versions. Older versions are at the bottom of the page, follow the steps between each version to get to the currently supported version.
 
+## `v0.3.X` → `v0.4.X`
+
+* `LegendOptions.Vertical` `bool` introduced in `v0.3.0` is now a `*bool` similar to other boolean configurations.
+* Dimensions are now always set together, `WidthOptionFunc` and `HeightOptionFunc` are now set with `DimensionsOptionFunc`.  Similar `SetDefaultWidth` and `SetDefaultHeight` were replaced with `SetDefaultChartDimensions`.
+* Removed `OutputFormatOptionFunc`, instead use `SVGOutputOptionFunc()` or `PNGOutputOptionFunc()`
+* `Painter` functions `ArrowTop` and `ArrowBottom` were renamed to `ArrowUp` and `ArrowDown`
+* A lot of public functions and structs were made private in [PR #27](https://github.com/go-analyze/charts/pull/27). These are not expected to be used, please open an [Issue](https://github.com/go-analyze/charts/issues) if you were making use of this functionality.
+
 ## `v0.2.X` → `v0.3.X`
 
 * Removed functions `NewLegendOption` `NewXAxisOption` `NewYAxisOptions`, instead we expect these configuration structs to be instantiated directly.
