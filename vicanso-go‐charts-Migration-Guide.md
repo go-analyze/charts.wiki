@@ -14,26 +14,33 @@ Below are the key changes you need to know to migrate your existing code. They a
 
 ### Quick Reference: Renamed Fields and Functions
 
-| **Old Name**                 | **New Name**                | **PR**    | **Notes**                                                   |
-|------------------------------|-----------------------------|----------|-------------------------------------------------------------|
-| `Type` (in ChartOption)      | `OutputFormat`             | [#5](https://github.com/go-analyze/charts/pull/5)      | Output format for charts (e.g. `"png"`, `"svg"`).           |
-| `TrueFlag()`, `FalseFlag()`  | `True()`, `False()`        | [#5](https://github.com/go-analyze/charts/pull/5)      | Simpler boolean pointer helpers.                            |
-| `NewFloatPoint(float64)`     | `FloatPointer(float64)`    | [#5](https://github.com/go-analyze/charts/pull/5)      | New name for float-pointer constructor.                     |
-| `YAxisOptions` (field/struct)| `YAxis`                    | [#5](https://github.com/go-analyze/charts/pull/5)      | Removes “Options” suffix for consistency.                   |
-| `FirstAxis`                  | `DataStartIndex`           | [#5](https://github.com/go-analyze/charts/pull/5)| Indicates zero-based index for axis `Data`.                 |
-| `SplitNumber`                | *Removed*                  | [#3](https://github.com/go-analyze/charts/pull/3)      | Replaced by new label config (`Unit`, `LabelCount`, etc.).  |
-| `StrokeColor`, `SplitLineColor` | *Removed*               | [#5](https://github.com/go-analyze/charts/pull/5)| Use theme or `WithAxisColor(...)` for custom axis color.    |
-| `Opacity` (Line charts)      | `FillOpacity`             | [#5](https://github.com/go-analyze/charts/pull/5)      | Clarifies that opacity is for the fill area.                |
-| `Column`, `Row` (in grids)   | `Columns`, `Rows`         | [#5](https://github.com/go-analyze/charts/pull/5)      | More descriptive naming.                                    |
-| `Padding` (in Table)         | `CellPadding`             | [#5](https://github.com/go-analyze/charts/pull/5)      | Avoids confusion with chart-level padding.                  |
-| `Orient` (Title/Legend)      | `Vertical` (bool)          | [#20](https://github.com/go-analyze/charts/pull/20)     | `OrientationHorizontal` / `OrientationVertical` removed.    |
-| `Title.Top` / `Title.Left`   | `Title.Offset.Top` / `Offset.Left`  | [#20](https://github.com/go-analyze/charts/pull/20) | For clearer offset usage. Similar for `Legend.Top`/`Left`.   |
-| `Box` offsets for labels     | `OffsetInt`                | [#9](https://github.com/go-analyze/charts/pull/9)      | Struct with only `Top` and `Left` is more intuitive. |
+| **Old Name**                       | **New Name**                              | **PR**                                                    | **Notes**                                                                                      |
+|-----------------------------------|-------------------------------------------|-----------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| `Type` (in ChartOption)           | `OutputFormat`                            | [#5](https://github.com/go-analyze/charts/pull/5)         | Output format for charts (e.g. `"png"`, `"svg"`).                                              |
+| `TrueFlag()`, `FalseFlag()`       | `True()`, `False()`                       | [#5](https://github.com/go-analyze/charts/pull/5)         | Simpler boolean pointer helpers.                                                               |
+| `NewFloatPoint(float64)`          | `FloatPointer(float64)`                   | [#5](https://github.com/go-analyze/charts/pull/5)         | New name for float-pointer constructor.                                                        |
+| `YAxisOptions` (field/struct)     | `YAxis`                                   | [#5](https://github.com/go-analyze/charts/pull/5)         | Removes “Options” suffix for consistency.                                                      |
+| `FirstAxis`                        | `DataStartIndex`                          | [#5](https://github.com/go-analyze/charts/pull/5)         | Indicates zero-based index for axis `Data`.                                                    |
+| `SplitNumber`                      | *Removed*                                 | [#3](https://github.com/go-analyze/charts/pull/3)         | Replaced by new label config (`Unit`, `LabelCount`, etc.).                                     |
+| `StrokeColor`, `SplitLineColor`   | *Removed*                                 | [#5](https://github.com/go-analyze/charts/pull/5)         | Use theme or `WithAxisColor(...)` for custom axis color.                                       |
+| `Opacity` (Line charts)           | `FillOpacity`                             | [#5](https://github.com/go-analyze/charts/pull/5)         | Clarifies that opacity is for the fill area.                                                   |
+| `Column`, `Row` (in grids)        | `Columns`, `Rows`                         | [#5](https://github.com/go-analyze/charts/pull/5)         | More descriptive naming.                                                                       |
+| `Padding` (in Table)              | `CellPadding`                             | [#5](https://github.com/go-analyze/charts/pull/5)         | Avoids confusion with chart-level padding.                                                     |
+| `Orient` (Title/Legend)           | `Vertical` (bool)                         | [#20](https://github.com/go-analyze/charts/pull/20)       | `OrientationHorizontal` / `OrientationVertical` removed.                                       |
+| `Title.Top` / `Title.Left`        | `Title.Offset.Top` / `Offset.Left`        | [#20](https://github.com/go-analyze/charts/pull/20)       | For clearer offset usage. Similar for `Legend.Top`/`Left`.                                     |
+| `Box` offsets for labels          | `OffsetInt`                               | [#9](https://github.com/go-analyze/charts/pull/9)         | Struct with only `Top` and `Left` is more intuitive.                                           |
+| `WidthOptionFunc`, `HeightOptionFunc` | `DimensionsOptionFunc`                 | [#27](https://github.com/go-analyze/charts/pull/27)       | Dimensions now set together.                                                                   |
+| `SetDefaultWidth`, `SetDefaultHeight` | `SetDefaultChartDimensions`            | [#27](https://github.com/go-analyze/charts/pull/27)       | Dimensions now set together.                                                                   |
+| `SVGTypeOption()`          | `SVGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
+| `PNGTypeOption()`          | `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
+| `TypeOptionFunc`          | `SVGOutputOptionFunc()`, `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Reduced public API.                                                      |
+| `Painter.ArrowTop`, `Painter.ArrowBottom` | `ArrowUp`, `ArrowDown`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
 
 ### General Configuration Changes
 
 1. **`Type` → `OutputFormat`**
    - Clarifies that the field sets the output format (e.g., `"png"` or `"svg"`). (see PR [#5](https://github.com/go-analyze/charts/pull/5))
+  - `TypeOptionFunc` has been replaced by separate functions: `SVGOutputOptionFunc()` or `PNGOutputOptionFunc()`. (see PR [#27](https://github.com/go-analyze/charts/pull/27))
 
 2. **`TrueFlag()` / `FalseFlag()` → `True()` / `False()`**
    - Naming is shorter but the functionality (returning bool pointers) is unchanged (see PR [#5](https://github.com/go-analyze/charts/pull/5)).
@@ -51,6 +58,9 @@ Below are the key changes you need to know to migrate your existing code. They a
 6. **Font Configuration with `FontStyle`**
    - Instead of various top-level `FontSize`, `FontColor`, etc., each component (title, legend, axis) has a `FontStyle` struct for specifying the font properties.
 
+7. **Dimensions provided together**  
+   - `WidthOptionFunc` and `HeightOptionFunc` have been consolidated into `DimensionsOptionFunc`. Similarly, `SetDefaultWidth` and `SetDefaultHeight` were replaced with `SetDefaultChartDimensions`. (see PR [#27](https://github.com/go-analyze/charts/pull/27))
+
 ### Axis Configuration
 
 1. **`YAxisOptions` → `YAxis`**
@@ -63,7 +73,7 @@ Below are the key changes you need to know to migrate your existing code. They a
    - `StrokeColor` and `SplitLineColor` have been removed; rely on the theme (see PR [#5](https://github.com/go-analyze/charts/pull/5)).
    - `YAxis.Color` → `YAxis.AxisColor` (see PR [#5](https://github.com/go-analyze/charts/pull/5))
 
-4. Axis Label Frequency & Padding (see PR [#3](https://github.com/go-analyze/charts/pull/3))
+4. **Axis Label Frequency & Padding** (see PR [#3](https://github.com/go-analyze/charts/pull/3))
    - **`Unit`**: Suggests the increment for axis labels. Min and max are always shown.
    - **`LabelCount`**: Directly sets how many labels to render (takes priority over `Unit` if both are set).
    - **`LabelCountAdjustment`**: Relative tweak to the auto-determined label count (negative yields fewer labels, positive yields more).
@@ -83,7 +93,7 @@ Below are the key changes you need to know to migrate your existing code. They a
    - `LabelOffset` was a `Box` that only respected `Top` and `Left`. Now it’s a more intuitive `OffsetInt` struct, reflecting only the fields actually used (`Top`, `Left`) (see PR [#9](https://github.com/go-analyze/charts/pull/9)).
 
 3. **Horizontal Legend Without Title Behavior** (see PR [#25](https://github.com/go-analyze/charts/pull/25))
-  - If there is a legend but no title, `vicanso/go‐charts` will overlap the legend with the chart data. By default we now space the chart below the legend, unless the `LegendOption.OverlayChart` is set to `*true`. If you preferred the prior behavior you should set this option.
+  - If there is a legend but no title, `vicanso/go‐charts` would overlap the legend with the chart data. By default we now space the chart below the legend, unless the `LegendOption.OverlayChart` is set to `*true`. If you preferred the prior behavior you should set this option.
 
 ### Removing Helper Constructors
 
@@ -113,10 +123,12 @@ Below are the key changes you need to know to migrate your existing code. They a
    - `TableChartOption` uses `FontStyle` for text, top-level `FontSize`, `FontColor`, etc., are moved to to this struct.
 
 4. **Bar Charts**
-   - `YAxisOptions` replaced with `YAxis` (a slice).
+   - `YAxisOptions` replaced with `YAxis`.
 
 ---
 
-### Need Help?
+### Something Missing or Need Help?
 
-If you encounter migration challenges or have special use cases, please [open an Issue](https://github.com/go-analyze/charts/issues). We watch them closely and welcome your feedback to make the library better for everyone.
+A focus of our fork has been to make the API easier to understand. As part of that we have made many public functions and structs internal (see [PR #27](https://github.com/go-analyze/charts/pull/27)).
+
+If you rely directly on functionality we’ve hidden or need help migrating, please [open an Issue](https://github.com/go-analyze/charts/issues). We watch them closely and welcome your feedback to make the library better for everyone.
