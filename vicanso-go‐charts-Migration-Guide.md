@@ -17,6 +17,9 @@ Below are the key changes you need to know to migrate your existing code. They a
 | **Old Name**                       | **New Name**                              | **PR**                                                    | **Notes**                                                                                      |
 |-----------------------------------|-------------------------------------------|-----------------------------------------------------------|------------------------------------------------------------------------------------------------|
 | `Type` (in ChartOption)           | `OutputFormat`                            | [#5](https://github.com/go-analyze/charts/pull/5)         | Output format for charts (e.g. `"png"`, `"svg"`).                                              |
+| `SVGTypeOption()`          | `SVGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
+| `PNGTypeOption()`          | `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
+| `TypeOptionFunc`          | `SVGOutputOptionFunc()`, `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Reduced public API.                                                      |
 | `TrueFlag()`, `FalseFlag()`       | `True()`, `False()`                       | [#5](https://github.com/go-analyze/charts/pull/5)         | Simpler boolean pointer helpers.                                                               |
 | `NewFloatPoint(float64)`          | `FloatPointer(float64)`                   | [#5](https://github.com/go-analyze/charts/pull/5)         | New name for float-pointer constructor.                                                        |
 | `YAxisOptions` (field/struct)     | `YAxis`                                   | [#5](https://github.com/go-analyze/charts/pull/5)         | Removes “Options” suffix for consistency.                                                      |
@@ -26,15 +29,13 @@ Below are the key changes you need to know to migrate your existing code. They a
 | `Opacity` (Line charts)           | `FillOpacity`                             | [#5](https://github.com/go-analyze/charts/pull/5)         | Clarifies that opacity is for the fill area.                                                   |
 | `Column`, `Row` (in grids)        | `Columns`, `Rows`                         | [#5](https://github.com/go-analyze/charts/pull/5)         | More descriptive naming.                                                                       |
 | `Padding` (in Table)              | `CellPadding`                             | [#5](https://github.com/go-analyze/charts/pull/5)         | Avoids confusion with chart-level padding.                                                     |
-| `Orient` (Title/Legend)           | `Vertical` (bool)                         | [#20](https://github.com/go-analyze/charts/pull/20)       | `OrientationHorizontal` / `OrientationVertical` removed.                                       |
+| `Orient` (Title/Legend)           | `Vertical` (*bool)                        | [#20](https://github.com/go-analyze/charts/pull/20)       | `OrientationHorizontal` / `OrientationVertical` removed.                                       |
 | `Title.Top` / `Title.Left`        | `Title.Offset.Top` / `Offset.Left`        | [#20](https://github.com/go-analyze/charts/pull/20)       | For clearer offset usage. Similar for `Legend.Top`/`Left`.                                     |
 | `Box` offsets for labels          | `OffsetInt`                               | [#9](https://github.com/go-analyze/charts/pull/9)         | Struct with only `Top` and `Left` is more intuitive.                                           |
 | `WidthOptionFunc`, `HeightOptionFunc` | `DimensionsOptionFunc`                 | [#27](https://github.com/go-analyze/charts/pull/27)       | Dimensions now set together.                                                                   |
 | `SetDefaultWidth`, `SetDefaultHeight` | `SetDefaultChartDimensions`            | [#27](https://github.com/go-analyze/charts/pull/27)       | Dimensions now set together.                                                                   |
-| `SVGTypeOption()`          | `SVGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
-| `PNGTypeOption()`          | `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Renamed for consistency.                                                      |
-| `TypeOptionFunc`          | `SVGOutputOptionFunc()`, `PNGOutputOptionFunc()` | [#27](https://github.com/go-analyze/charts/pull/27) | Reduced public API.                                                      |
-| `Painter.ArrowTop`, `Painter.ArrowBottom` | `ArrowUp`, `ArrowDown`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
+| `Painter.ArrowTop` | `ArrowUp`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
+| `Painter.ArrowBottom` | `ArrowDown`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
 
 ### General Configuration Changes
 
