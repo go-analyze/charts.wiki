@@ -2,11 +2,31 @@ This page serves as the migration guide of how to update between `go-analyze/cha
 
 ## `v0.3.X` → `v0.4.X`
 
-* `LegendOptions.Vertical` `bool` introduced in `v0.3.0` is now a `*bool` similar to other boolean configurations.
-* Dimensions are now always set together, `WidthOptionFunc` and `HeightOptionFunc` are now set with `DimensionsOptionFunc`.  Similar `SetDefaultWidth` and `SetDefaultHeight` were replaced with `SetDefaultChartDimensions`.
+**Config Changes:**
+* `LegendOptions.Vertical` introduced in #20 has been changed from a `bool` to `*bool`.  This makes the field more consistent to other configuration, and provides more future flexibility for dynamic defaults.
+* `LineChartOption.StrokeWidth` has been renamed to `LineStrokeWidth` to be more consistent with other configurations.
 * Removed `OutputFormatOptionFunc`, instead use `SVGOutputOptionFunc()` or `PNGOutputOptionFunc()`
-* `Painter` functions `ArrowTop` and `ArrowBottom` were renamed to `ArrowUp` and `ArrowDown`
-* A lot of public functions and structs were made private in [PR #27](https://github.com/go-analyze/charts/pull/27). These are not expected to be used, please open an [Issue](https://github.com/go-analyze/charts/issues) if you were making use of this functionality.
+* Dimensions are now always set together, `WidthOptionFunc` and `HeightOptionFunc` are now set with `DimensionsOptionFunc`.  Similar `SetDefaultWidth` and `SetDefaultHeight` were replaced with `SetDefaultChartDimensions`.
+
+**Series Changes:**
+* `SeriesList` are now constructed in a more consistent way with a function specific to the type.  This removes from the public API `NewSeriesListDataFromValues` and `NewSeriesFromValues`.  Instead of optionally passing in a chart type it's now expected to call a function specific to the chart type: `NewSeriesListX` (with X being the chart type).  Though manual SeriesList construction is less needed, in general chart Options structs are easier to construct by using `NewXChartOptionWithData` (for example: `TestNewLineChartOptionWithData`).
+* `SeriesData` struct has been removed, instead we just use a `float64` slice in `Series` to reference the values directly.
+
+**Painter Changes:**
+* Public `NewXPainter` functions are made private, except for `NewPainter`, these other cases are expected to be used internally.
+* When constructing a Painter through `NewPainter` there is now no error return
+* `Renderer` type has been made private, and `New` functions to create these structs has been removed.  For rendering charts using the Painter API, these functions are now invoked on a `Painter` instance, for example:
+   - `NewBarChart` -> `Painter.BarChart`
+   - `NewHorizontalBarChart` -> `Painter.HorizontalBarChart`
+   - `NewFunnelChart` -> `Painter.FunnelChart`
+   - `NewLineChart` -> `Painter.LineChart`
+   - `NewPieChart` -> `Painter.PieChart`
+   - `NewRadarChart` -> `Painter.RadarChart`
+   - `NewTableChart` -> `Painter.TableChart`
+* Functions on `Painter` have been reduced to only post-rendered chart modifications a user may want to do.  For example, drawing arrows, adding text, additional lines, circles or boxes, etc.  As part of this `ArrowTop` and `ArrowBottom` were renamed to `ArrowUp` and `ArrowDown`.  Additionally functions on the `Painter` don't return a `Painter` instance unless the action only applies to the returned instance.
+* The style in `Painter` (ie fill color, stroke color, stroke width, etc) is no longer stateful, instead these style attributes are accepted as function arguments.  In general functions have changed on the Painter to make it more obvious what is useful for external users.
+
+A lot of public functions and structs were made private in [PR #27](https://github.com/go-analyze/charts/pull/27). These are not expected to be used, please open an [Issue](https://github.com/go-analyze/charts/issues) if you were making use of this functionality.
 
 ## `v0.2.X` → `v0.3.X`
 
