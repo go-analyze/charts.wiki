@@ -36,6 +36,7 @@ Below are the key changes you need to know to migrate your existing code. They a
 | `SetDefaultWidth`, `SetDefaultHeight` | `SetDefaultChartDimensions`            | [#27](https://github.com/go-analyze/charts/pull/27)       | Dimensions now set together.                                                                   |
 | `Painter.ArrowTop` | `ArrowUp`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
 | `Painter.ArrowBottom` | `ArrowDown`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for clarity.                                                                           |
+| `LineChartOption.StrokeWidth` | `LineStrokeWidth`                  | [#27](https://github.com/go-analyze/charts/pull/27)       | Renamed for consistency.                                                                           |
 
 ### General Configuration Changes
 
@@ -96,7 +97,29 @@ Below are the key changes you need to know to migrate your existing code. They a
 3. **Horizontal Legend Without Title Behavior** (see PR [#25](https://github.com/go-analyze/charts/pull/25))
   - If there is a legend but no title, `vicanso/go‐charts` would overlap the legend with the chart data. By default we now space the chart below the legend, unless the `LegendOption.OverlayChart` is set to `*true`. If you preferred the prior behavior you should set this option.
 
-### Removing Helper Constructors
+### Series Changes
+1. `SeriesList` are now constructed in a more consistent way with a function specific to the type. This removes from the public API `NewSeriesListDataFromValues` and `NewSeriesFromValues`. Instead of optionally passing in a chart type it's now expected to call a function specific to the chart type: `NewSeriesListX` (with X being the chart type). Though manual SeriesList construction is less needed, in general chart Options structs are easier to construct by using `NewXChartOptionWithData` (for example: `TestNewLineChartOptionWithData`).
+
+2. `SeriesData` struct has been removed, instead we just use a `float64` slice in `Series` to reference the values directly.
+
+### Painter Changes
+
+The `Painter` is designed to be much more useful directly. It can be constructed easily using `NewPainter`, and then charts config structs can be built and rendered to the Painter. Additional public functions allow you to annotate text, lines, and other additional elements you may want to render on to your charts.
+
+1. `Renderer` type has been made private, and `New` functions to create these structs has been removed. For rendering charts using the Painter API, these functions are now invoked on a `Painter` instance, for example:
+   - `NewBarChart` -> `Painter.BarChart`
+   - `NewHorizontalBarChart` -> `Painter.HorizontalBarChart`
+   - `NewFunnelChart` -> `Painter.FunnelChart`
+   - `NewLineChart` -> `Painter.LineChart`
+   - `NewPieChart` -> `Painter.PieChart`
+   - `NewRadarChart` -> `Painter.RadarChart`
+   - `NewTableChart` -> `Painter.TableChart`
+
+2. The style in `Painter` (ie fill color, stroke color, stroke width, etc) is no longer stateful, instead these style attributes are accepted as function arguments. In general functions have changed on the Painter to make it more obvious what is useful for external users.
+
+3. ValueFormatter has been removed as configuration on the `Painter`. Instead this should now be specified on the charts which make use of this field.
+
+### Helper Constructors
 
 - The functions `NewLegendOption`, `NewXAxisOption`, and `NewYAxisOptions` have been removed (see PR [#20](https://github.com/go-analyze/charts/pull/20)). Structs are now created directly:
   ```go
@@ -109,6 +132,8 @@ Below are the key changes you need to know to migrate your existing code. They a
       BoundaryGap: charts.True(),
   }
   ```
+
+The exception to this is the chart specific configs, which can be constructed using `NewBarChartOptionWithData`, `NewHorizontalBarChartOptionWithData`, `NewLineChartOptionWithData`, etc.
 
 ### Chart-Specific Tweaks
 
