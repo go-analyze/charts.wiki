@@ -1,5 +1,39 @@
 This page serves as the migration guide of how to update between `go-analyze/charts` versions. Older versions are at the bottom of the page, follow the steps between each version to get to the currently supported version.
 
+## `v0.4.X` → `v0.5.X`
+
+* Go minimum version updated to 1.18 to enable the use of generics.
+* Series changes from PR #45 to have chart specific `SeriesList` types. This allows fields to be specific to the chart type, allowing the API to be documented clearer and better describe the capabilities of each chart type. Besides types changing, unsupported fields being removed, users are most likely to notice the field renaming from `Data` to `Values` or `Value` (for `Pie` and `Funnel` charts which only support a single `float64` value per series). Although this change is significant, in `examples` (and most users) likely should have little to no impacts from this if using functions like `NewSeriesListLine`, etc. If constructing series manually, types now map as follows:
+  - `ChartOption` - `GenericSeriesList`
+  - `LineChartOption` - `LineSeriesList`
+  - `BarChartOption` - `BarSeriesList`
+  - `HorizontalBarChartOption` - `HorizontalBarSeriesList`
+  - `FunnelChartOption` - `FunnelSeriesList`
+  - `PieChartOption` - `PieSeriesList`
+  - `RadarChartOption` - `RadarSeriesList`
+
+**API's marked as deprecated / replaced have been removed:**
+- `LineChartOption.SymbolShow` replaced with `LineChartOption.Symbol` (now accepting multiple symbol types)
+- `XAxisOption.TextRotation` replaced with `XAxisOption.LabelRotation`
+- `YAxisOption.AxisColor` has been removed, now configurable through the Theme using `WithYAxisColor` or `WithYAxisSeriesColor` (if you want the axis and text to match a specific series color)
+- `LegendOption.Icon` replaced with `LegendOption.Symbol` (now accepting more symbols)
+- `LegendOption.Data` replaced with `LegendOption.SeriesNames`
+- `XAxisOption.Data` replaced with `XAxisOption.Labels`
+- `YAxisOption.Data` replaced with `YAxisOption.Labels`
+- `XAxisDataOptionFunc` replaced with `XAxisLabelsOptionFunc`
+- `YAxisDataOptionFunc` replaced with `YAxisLabelsOptionFunc`
+- `Series.Label.Formatter` replaced with `Series.Label.FormatTemplate`
+- `Series.Label.Position` replaced with `SeriesLabelPosition` on the chart Options struct (only bar and horizontal bar use this field)
+- `SeriesList.GetMinMax` removed, use the better `Series.Summary()` function.
+- `Painter.MarkLine` replaced with `Painter.HorizontalMarkLine`
+- `drawing.ColorFromRGB` replaced with `charts.ColorFromRGBA` (supporting both formats now)
+- `drawing` package had several functions expected to be unused externally that were removed
+
+**Small API changes without a deprecation notice:**
+- Config helper functions `True()`, `False()`, `BoolPointer(bool)`, and `FloatPointer(float64)` have been replaced by `charts.Ptr`
+- `LineChartOption.FillArea` is now a bool pointer, set with `charts.Ptr(true)`
+- `HorizontalBarChart.YAxis` is now a single struct field instead of a slice. Only a single Y axis is supported on this chart. (previously in PR #40)
+
 ## `v0.3.X` → `v0.4.X`
 
 **Config Changes:**
