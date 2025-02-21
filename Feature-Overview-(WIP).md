@@ -1,4 +1,4 @@
-Under Construction...
+**Under Construction...**
 
 This is a non-exhaustive list demonstrating the flexibility and wide range of features our chart library offers. If you want to see something, or want to ask if something is supported, ask by [opening an issue](https://github.com/go-analyze/charts/issues). 
 
