@@ -1,4 +1,4 @@
-This page serves as the migration guide for updating from the archived [`wcharczuk/go-chart`](https://github.com/wcharczuk/go-chart) project to the current version of `go-analyze/charts`. Once complete, future update instructions will be provided in the [`go-analyze/charts` Version Migration Guide](https://github.com/go-analyze/charts/wiki/Version-Migration-Guide).
+This page serves as the migration guide for updating from the archived [`wcharczuk/go-chart`](https://github.com/wcharczuk/go-chart) project to the current version of `go-analyze/charts` using the included `chartdraw` package.
 
 ## Current fork status
 
