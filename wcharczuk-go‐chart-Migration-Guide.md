@@ -14,4 +14,4 @@ If you're migrating, we would love to hear from you. Open an [Issue](https://git
 
 * `Font` configuration has been moved out as top-level fields of `Style` and instead requires the `FontStyle` struct to be initialized to define font specifics (see PR [#15](https://github.com/go-analyze/charts/pull/15)).
 
-* `drawing.ColorFromRGB` has been deprecated. Use `drawing.ColorFromRGBA` to parse both RGB and RGBA strings. A more flexible parsing API is also available from `charts.ParseColor`, accepting RGB, RGBA, hex, and common color names. (See [this commit](https://github.com/go-analyze/charts/commit/4f84a1d63ffbac53488ffde8ef701a4fc53ecf2d#diff-f4a08e7168c60513392203fac76f80b8880c661ebed1dfa982f0fa842f38c148))
+* `drawing.ColorFromRGB` has been removed. Use `drawing.ColorFromRGBA` to parse both RGB and RGBA strings. A more flexible parsing API is also available from `charts.ParseColor`, accepting RGB, RGBA, hex, and common color names. (See [this commit](https://github.com/go-analyze/charts/commit/4f84a1d63ffbac53488ffde8ef701a4fc53ecf2d#diff-f4a08e7168c60513392203fac76f80b8880c661ebed1dfa982f0fa842f38c148))
