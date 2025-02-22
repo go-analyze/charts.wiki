@@ -10,7 +10,7 @@ This is a non-exhaustive list demonstrating the flexibility and wide range of fe
 
 A basic line chart visualizes data points connected by a continuous line, representing trends over time or another dimension.
 
-[Basic Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-1-basic):
+[Basic Line Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-1-basic):
 
 ![line-chart-1-basic](https://github.com/user-attachments/assets/bbbff35c-9a6c-4518-8b3a-7cdf7ff5920e)
 
@@ -73,6 +73,8 @@ opt.FillOpacity = 150
 
 Stacked series line charts layer multiple datasets, with each subsequent series building on the previous one. Enabling `StackSeries` automatically enables area filling to help visualize cumulative trends.
 
+Also shown here are labels on each point, showing that the original value and not the sumed value is what is listed.
+
 [Line Stacked Series Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-2-stacked):
 ```go
 StackSeries: charts.Ptr(true)
@@ -83,14 +85,24 @@ StackSeries: charts.Ptr(true)
 
 The boundary gap determines if there should be space between the data and the edge of the chart. It can be controlled using `BoundaryGap`, with `charts.Ptr(true)` enabling padding around the data points.
 
-<!-- TODO: Link and demonstrate line chart boundary gap -->
+[Line Chart Boundary Gap Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-8-boundary_gap):
+```go
+opt.XAxis.BoundaryGap = charts.Ptr(false)
+```
+![line-chart-8-boundary_gap](https://github.com/user-attachments/assets/ccf8dae9-5055-473a-8c71-c47ec3ae590a)
 
 ### Dual Y-Axis
 
 Dual y-axis support allows for comparing different scales of data on the same chart. You can configure two separate y-axes using the `YAxis` slice in the chart options.
 
-<!-- TODO: Link and demonstrate line chart with a left and right y-axis -->
-
+[Dual Y-Axis Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-9-dual_y_axis):
+```go
+opt.SeriesList[1].YAxisIndex = 1
+opt.YAxis = append(opt.YAxis, opt.YAxis[0])
+opt.YAxis[0].Theme = opt.Theme.WithYAxisSeriesColor(0)
+opt.YAxis[1].Theme = opt.Theme.WithYAxisSeriesColor(1)
+```
+![line-chart-9-dual_y_axis](https://github.com/user-attachments/assets/c2e63ba9-057c-480a-a076-e42d5eb449f8)
 
 ## Scatter Charts
 
@@ -98,15 +110,27 @@ Dual y-axis support allows for comparing different scales of data on the same ch
 
 A scatter chart displays individual data points to show relationships between variables. It is useful for identifying correlations, clusters, and outliers. It is the only chart type which can accept multiple Y-Axis points for a single X-Axis position.
 
-<!-- TODO: Link and demonstrate basic scatter chart example -->
+[Basic Scatter Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-1-basic):
+
+![scatter-chart-1-basic](https://github.com/user-attachments/assets/edc44b6e-381c-431e-b25d-f74cc1ce3402)
+
 
 ### Scatter Chart Point Symbols
 
 Scatter chart point symbols can be customized to improve readability and convey additional information. The `Symbol` property allows choosing between different shapes (`circle`, `dot`, `square`, `diamond`), while `SymbolSize` adjusts the size of points. These can be used to ensure legibility of your chart in a way that works with your data density.
 
-<!-- TODO: Demonstrate how symbol shape and size can be used depending on the data density -->
 
-### Trend Lines
+[Series Specific Symbol Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-3-symbols):
+```go
+opt.SymbolSize = 4
+opt.SeriesList[0].Symbol = charts.SymbolCircle
+opt.SeriesList[1].Symbol = charts.SymbolDiamond
+opt.SeriesList[2].Symbol = charts.SymbolSquare
+opt.SeriesList[3].Symbol = charts.SymbolDot
+```
+![scatter-chart-3-symbols](https://github.com/user-attachments/assets/6a88efce-0b26-4f95-94cb-478264d49af6)
+
+### Trend Lines and Mark Lines
 
 Trend lines help reveal patterns in scatter plots by fitting a line through the data points. Supported trend line types include:
 - "Moving Average": Smooths the data over a window of points
@@ -115,7 +139,23 @@ Trend lines help reveal patterns in scatter plots by fitting a line through the 
 
 Each trend line can be customized with different colors, line widths, and smoothing levels.
 
-<!-- TODO: Link and demonstrate scatter chart trend line examples -->
+Mark Lines are also supported in the same way shown in `Line Charts` above.
+
+[Trend and Mark Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-2-dense_data):
+```go
+series := charts.NewSeriesListScatterMultiValue(values, charts.ScatterSeriesOption{
+	TrendLine: trend,
+	Label: charts.SeriesLabel{
+		ValueFormatter: func(f float64) string {
+			return charts.FormatValueHumanizeShort(f, 0, false)
+		},
+	},
+})
+series[0].MarkLine = charts.NewMarkLine(charts.SeriesMarkTypeMax)
+series[1].MarkLine = charts.NewMarkLine(charts.SeriesMarkTypeMax)
+```
+![scatter-chart-2-dense_data](https://github.com/user-attachments/assets/15e1c6ec-a5a1-46d6-b9a8-9d673455aa94)
+
 
 ## Bar Charts
 
@@ -123,37 +163,68 @@ Each trend line can be customized with different colors, line widths, and smooth
 
 A basic bar chart represents categorical data with rectangular bars, where the length of each bar is proportional to the value it represents.
 
-<!-- TODO: Link and demonstrate basic bar chart example -->
+[Basic Bar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-1-basic):
+
+![bar-chart-1-basic](https://github.com/user-attachments/assets/6340235b-b685-457a-bc5b-54760dbd1376)
+
 
 ### Bar Width and Margins
 
 Bar dimensions can be controlled using `BarWidth` for individual bar width and `BarMargin` for spacing between bars.
 
-<!-- TODO: Demonstrate bar charts utilizing different margins -->
+[Bar Size and Margin Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-4-size_margin):
+```go
+opt.BarWidth = 4
+```
+```go
+opt.BarMargin = charts.Ptr(0.0)
+```
+![bar-chart-4-size_margin](https://github.com/user-attachments/assets/050d321a-91b3-4ef3-83a2-8d653ac5bcc5)
 
 ### Rounded Bar Caps
 
 Bars can be styled with rounded tops by enabling `RoundedBarCaps`, giving the chart a softer visual appearance.
 
-<!-- TODO: Demonstrate bar charts enabling rounded bar caps -->
+(see Label Positioning example below to for example)
+```go
+opt.RoundedBarCaps = charts.Ptr(true)
+```
 
 ### Label Positioning
 
 Labels can be positioned at different locations relative to the bars using `SeriesLabelPosition`.
 
-<!-- TODO: Demonstrate bar charts with different label positioning -->
+[Bar Chart Series Label Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-5-label_position-round_caps):
+```go
+opt.SeriesLabelPosition = charts.PositionBottom
+```
+![bar-chart-5-label_position](https://github.com/user-attachments/assets/ff657d19-dd43-4634-97d0-db21079a4dbb)
+
+### Mark Points and Mark Lines
+
+Mark Points and Mark Line's can be be configured on bar charts similar to Line and Scatter charts above.
+
+[Bar Chart Mark Point and Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-3-mark):
+```go
+opt.SeriesList[0].MarkLine.AddLines(charts.SeriesMarkTypeAverage)
+opt.SeriesList[0].MarkPoint.AddPoints(
+	charts.SeriesMarkTypeMax,
+	charts.SeriesMarkTypeMin,
+)
+opt.SeriesList[1].MarkLine.AddLines(charts.SeriesMarkTypeAverage)
+opt.SeriesList[1].MarkPoint.AddPoints(
+	charts.SeriesMarkTypeMax,
+	charts.SeriesMarkTypeMin,
+)
+```
+![bar-chart-3-mark](https://github.com/user-attachments/assets/4bd9c4b1-f50e-45ac-a5e2-f7298975b9b1)
 
 ### Stacked Series Bar Charts
 
 Stacked bar charts combine multiple series into single bars that show cumulative totals. This is enabled using `StackSeries`, which layers each series on top of the previous one.
 
-<!-- TODO: Link and demonstrate stacked series bar chart example -->
-
-### Mark Points and Mark Lines
-
-<!-- TODO: Link and demonstrate bar chart mark line example -->
-
-<!-- TODO: Link and demonstrate bar chart mark point example -->
+[Bar Chart Stacked Series Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-2-stacked):
+![bar-chart-2-stacked](https://github.com/user-attachments/assets/3572e215-fd42-41e2-b6ab-780979f1e5e5)
 
 
 ## Horizontal Bar Charts
@@ -162,19 +233,32 @@ Stacked bar charts combine multiple series into single bars that show cumulative
 
 A horizontal bar chart displays categories along the vertical axis with values extending horizontally.
 
-<!-- TODO: Link and demonstrate basic horizontal bar chart example -->
+[Basic Horizontal Bar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/horizontal_bar_chart-1-basic):
+
+![horizontal-bar-chart-1-basic](https://github.com/user-attachments/assets/cf0100fd-b962-46d9-87fa-ae5c0a6f612e)
 
 ### Bar Height and Margins
 
 Horizontal bar dimensions can be controlled using `BarHeight` for individual bar height and `BarMargin` for spacing between bars.
 
-<!-- TODO: Demonstrate horizontal bar charts utilizing different margins -->
+[Horizontal Bar Size and Margin Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/horizontal_bar_chart-4-size_margin):
+```go
+opt.BarHeight = 4
+opt.BarMargin = charts.Ptr(0.0)
+```
+![horizontal_bar-chart-4-size_margin](https://github.com/user-attachments/assets/4689dd4b-c27e-47b5-ac01-9416972a7535)
 
 ### Mark Lines
 
 Mark lines draw horizontal or vertical lines at specific data points, helping to highlight important values. These can be configured by setting the `HorizontalBarSeries.MarkLine` field.
 
-<!-- TODO: Link and demonstrate horizontal bar chart mark line example -->
+[Horizontal Bar Chart Mark Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-3-mark):
+```go
+opt.SeriesList[0].MarkLine.AddLines(charts.SeriesMarkTypeMax)
+opt.SeriesList[1].MarkLine.AddLines(charts.SeriesMarkTypeMax)
+```
+![horizontal-bar-chart-3-mark](https://github.com/user-attachments/assets/79279adc-aab3-4532-9a05-d070bf544433)
+
 
 ## Pie Charts
 
@@ -184,13 +268,25 @@ A pie chart is a circular chart divided into slices, where each slice represents
 
 Unlike most charts (funnel being the other exception), the data series is not sampled. Instead each series has a single value. This charge highlights the relative sizes of different categories (ie Series) within a dataset.
 
-<!-- TODO: Link and demonstrate basic pie chart example -->
+[Basic Pie Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-1-basic):
+
+![pie-chart-1-basic](https://github.com/user-attachments/assets/7dc967a5-90e0-4717-86ce-da990e719785)
 
 ### Radius Example
 
 The radius of the pie chart can be set globally using `Radius` in the chart options or per-slice by setting the `Radius` field in individual `PieSeries.Radius` field.
 
-<!-- TODO: Demonstrate a graph using different sizes of each slice relative to the slice proportion -->
+
+[Pie Chart Radius Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-2-series_radius):
+```go
+largestRadius := 120.0
+seriesMax := opt.SeriesList.MaxValue()
+for i := range opt.SeriesList {
+	radiusValue := largestRadius * math.Sqrt(opt.SeriesList[i].Value/seriesMax)
+	opt.SeriesList[i].Radius = strconv.Itoa(int(math.Ceil(radiusValue)))
+}
+```
+![pie-chart-2-series_radius](https://github.com/user-attachments/assets/08a8866f-b4dc-4e32-9de2-dce9a1285952)
 
 
 ## Radar Charts
@@ -199,7 +295,9 @@ The radius of the pie chart can be set globally using `Radius` in the chart opti
 
 A radar chart, also known as a spider or web chart, is used to visualize multivariate data across multiple dimensions. Each axis represents a different variable, and data points are connected to form a polygon. This chart type is especially useful for comparing multiple entities across a common set of metrics.
 
-<!-- TODO: Link and demonstrate basic radar chart example -->
+[Basic Radar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/radar_chart-1-basic):
+
+![radar-chart-1-basic](https://github.com/user-attachments/assets/8123c8be-9f27-4802-8d55-ff41463ee381)
 
 
 ## Funnel Charts
@@ -208,14 +306,20 @@ A radar chart, also known as a spider or web chart, is used to visualize multiva
 
 A funnel chart is used to represent data as progressively decreasing segments, often illustrating a process flow, such as sales conversion rates or user drop-offs. The widest part represents the initial stage, with subsequent stages narrowing down based on their respective values.
 
-<!-- TODO: Link and demonstrate basic funnel chart example -->
+[Basic Funnel Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/funnel_chart-1-basic):
+
+![funnel-chart-1-basic](https://github.com/user-attachments/assets/cc440472-c43a-493f-8b62-e6fc3c834ee8)
 
 
 ## Tables
 
 ### Basic Table Chart Example
 
-<!-- TODO: Link and demonstrate basic table example -->
+Our go module can also be used to generate tables, which can either be used alone or rendered on the same painter as the chart to help detail your data values.
+
+[Basic Table Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/table-1):
+
+![table-1](https://github.com/user-attachments/assets/8a7a015a-bd30-4610-bdd0-6cfffb6175bd)
 
 
 # Common Chart Configuration
