@@ -320,7 +320,7 @@ Our go module can also be used to generate tables, which can either be used alon
 
 [Basic Table Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/table-1):
 
-![table-1](https://github.com/user-attachments/assets/8a7a015a-bd30-4610-bdd0-6cfffb6175bd)
+![table-1](https://github.com/user-attachments/assets/75f70b6e-0e09-474f-b1c5-584447609574)
 
 
 # Common Chart Configuration
