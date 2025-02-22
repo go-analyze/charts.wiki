@@ -10,45 +10,74 @@ This is a non-exhaustive list demonstrating the flexibility and wide range of fe
 
 A basic line chart visualizes data points connected by a continuous line, representing trends over time or another dimension.
 
-<!-- TODO: Link and demonstrate basic line chart example -->
+[Basic Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-1-basic):
+
+![line-chart-1-basic](https://github.com/user-attachments/assets/bbbff35c-9a6c-4518-8b3a-7cdf7ff5920e)
 
 ### Line Chart Point Symbols
 
 Point symbols indicate specific data points on the line chart. They can be customized with different shapes such as circles, dots, squares, and diamonds using the `Symbol` field in the series configuration.
 
-<!-- TODO: Demonstrate different symbols -->
+[Line Chart Symbol Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-5-symbols):
+```go
+opt.SeriesList[0].Symbol = charts.SymbolCircle
+opt.SeriesList[1].Symbol = charts.SymbolDiamond
+opt.SeriesList[2].Symbol = charts.SymbolSquare
+opt.SeriesList[3].Symbol = charts.SymbolDot
+```
+
+![line-chart-5-symbols](https://github.com/user-attachments/assets/b9e2d0d5-43c4-4c0b-b1f4-5615c21b9207)
 
 #### Smoothed Lines
 
 Lines can be smoothed using `StrokeSmoothingTension`, which controls the curvature of the line between data points. Values closer to 0 produce sharper lines, while values closer to 1 create smoother curves.
 
-<!-- TODO: Demonstrate smoothed lines -->
+The thickness of the line can be adjusted using `LineStrokeWidth`.
 
-#### Line Thickness
-
-The width of the line can be adjusted using `LineStrokeWidth` to emphasize or de-emphasize trends. A larger value will make the line more prominent.
-
-<!-- TODO: Demonstrate line thickness -->
-
-### Line Chart Fill Area
-
-Filling the area under the line enhances visual distinction and can be enabled using `FillArea`. The transparency of the fill can be adjusted using `FillOpacity`, which accepts values from 0 (fully transparent) to 255 (fully opaque).
-
-<!-- TODO: Link and demonstrate line chart fill area example -->
-
-### Stacked Series Line Charts
-
-Stacked series line charts layer multiple datasets, with each subsequent series building on the previous one. Enabling `StackSeries` automatically enables area filling to help visualize cumulative trends.
-
-<!-- TODO: Link and demonstrate stacked series line chart example -->
+[Thick Smooth Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-6-smooth):
+```go
+opt.Symbol = charts.SymbolNone
+opt.LineStrokeWidth = 4.0
+opt.StrokeSmoothingTension = 0.9
+```
+![line-chart-6-smooth](https://github.com/user-attachments/assets/aee03de8-6a0b-49dd-80a9-85167b2b5c04)
 
 ### Mark Points and Mark Lines
 
 Mark points highlight specific data points with symbols, while mark lines draw horizontal lines at those points. Configured using the `MarkPoint` or `MarkLine` field on the `LineSeries` struct.
 
-<!-- TODO: Link and demonstrate line chart mark line example -->
+[Thick Smooth Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-7-mar):
+```go
+for i := range opt.SeriesList {
+	opt.SeriesList[i].MarkPoint = charts.NewMarkPoint(charts.SeriesMarkTypeMax)
+	opt.SeriesList[i].MarkLine = charts.NewMarkLine(charts.SeriesMarkTypeAverage)
+	opt.SeriesList[i].MarkLine.ValueFormatter = func(v float64) string {
+		return charts.FormatValueHumanizeShort(v, 1, false)
+	}
+}
+```
+![line-chart-7-mark](https://github.com/user-attachments/assets/afaa7a06-44a7-4cba-add9-0ff73bcc073f)
 
-<!-- TODO: Link and demonstrate line chart mark point example -->
+### Line Chart Fill Area
+
+Filling the area under the line enhances visual distinction and can be enabled using `FillArea`. The transparency of the fill can be adjusted using `FillOpacity`, which accepts values from 0 (fully transparent) to 255 (fully opaque).
+
+[Line Area Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-3-area):
+```go
+opt.FillArea = charts.Ptr(true)
+opt.FillOpacity = 150
+```
+![line-chart-3-area](https://github.com/user-attachments/assets/4506979a-949d-465a-92d4-7dd6eaa2bf84)
+
+### Stacked Series Line Charts
+
+Stacked series line charts layer multiple datasets, with each subsequent series building on the previous one. Enabling `StackSeries` automatically enables area filling to help visualize cumulative trends.
+
+[Line Stacked Series Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-2-stacked):
+```go
+StackSeries: charts.Ptr(true)
+```
+![line-chart-2-stacked](https://github.com/user-attachments/assets/2c35a531-e67d-4eed-a3b9-537f315bd19e)
 
 ### X-Axis Boundary Gap
 
