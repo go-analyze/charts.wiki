@@ -413,77 +413,80 @@ You can explicitly set the minimum and maximum values for the y-axis using the `
 
 Themes offer the ability to configure the color styling across your charts.
 
-### Built In Themes
+### Built In Light Themes
 
 #### `light`
 
-<!-- TODO: Show theme example -->
-
-#### `dark`
-
-<!-- TODO: Show theme example -->
+![theme-light-light](https://github.com/user-attachments/assets/5e3266b4-5d12-4d92-ae48-082d77fd041c)
 
 #### `vivid-light`
 
-<!-- TODO: Show theme example -->
-
-#### `vivid-dark`
-
-<!-- TODO: Show theme example -->
+![theme-light-vivid-light](https://github.com/user-attachments/assets/0e562c85-4ec0-4902-99d4-f80258693960)
 
 #### `ant`
 
-<!-- TODO: Show theme example -->
-
-#### `grafana`
-
-<!-- TODO: Show theme example -->
+![theme-light-ant](https://github.com/user-attachments/assets/26f8a953-51d6-4006-b7ea-0fbee7f82ee1)
 
 #### `nature-light`
 
-<!-- TODO: Show theme example -->
-
-#### `nature-dark`
-
-<!-- TODO: Show theme example -->
+![theme-light-nature-light](https://github.com/user-attachments/assets/735b5fe9-fe2e-4983-92e6-48914811e328)
 
 #### `retro`
 
-<!-- TODO: Show theme example -->
+![theme-light-retro](https://github.com/user-attachments/assets/c34d0b26-4ddc-41bd-90b2-c028ba8ee7f7)
 
 #### `ocean`
 
-<!-- TODO: Show theme example -->
-
-#### `slate`
-
-<!-- TODO: Show theme example -->
+![theme-light-ocean](https://github.com/user-attachments/assets/f4233b34-161a-4111-952a-926b5e8aa82b)
 
 #### `gray`
 
-<!-- TODO: Show theme example -->
+![theme-light-gray](https://github.com/user-attachments/assets/3307581e-4907-4d45-af72-4025142c9275)
 
 #### `winter`
 
-<!-- TODO: Show theme example -->
+![theme-light-winter](https://github.com/user-attachments/assets/777c1de3-76a9-4a85-9062-7e40426dafb0)
 
 #### `spring`
 
-<!-- TODO: Show theme example -->
+![theme-light-spring](https://github.com/user-attachments/assets/af7ee750-3c64-40ff-a4b4-21591624e490)
 
 #### `summer`
 
-<!-- TODO: Show theme example -->
+![theme-light-summer](https://github.com/user-attachments/assets/7488c92b-b8d4-483f-9a2c-1639489251e4)
+
+### Built In Dark Themes
+
+#### `dark`
+
+![theme-dark-dark](https://github.com/user-attachments/assets/4876c88e-101e-4e79-8985-7a1f16ad1a74)
+
+#### `vivid-dark`
+
+![theme-dark-vivid-dark](https://github.com/user-attachments/assets/527ec3ed-8f71-4b63-8a4d-a825ad1053dd)
+
+#### `grafana`
+
+![theme-dark-grafana](https://github.com/user-attachments/assets/be225979-531e-41cb-8183-0ef538c86923)
+
+#### `nature-dark`
+
+![theme-dark-nature-dark](https://github.com/user-attachments/assets/d29370f9-c057-4267-89ec-1319261c2362)
+
+#### `slate`
+
+![theme-dark-slate](https://github.com/user-attachments/assets/d9c67d53-5be5-4242-a21c-f64deb91e1de)
 
 #### `fall`
 
-<!-- TODO: Show theme example -->
+![theme-dark-fall](https://github.com/user-attachments/assets/6e010a1d-aafb-455f-997e-0cbfbd9bf196)
 
 ### Customizing Themes
 
-Themes are designed to allow easy customization of specific features. For example the `winter` theme has a slightly blue background color. If you wanted it with a `white` background color you can easily adjust the theme using the following:
+Themes are designed to allow easy customization of specific features. For example the `winter` theme has a slightly blue background color and blue text. If you wanted it with a `white` background color and simpler black text you can easily adjust the theme using the following:
 
 ```go
 theme := charts.GetTheme(charts.ThemeWinter).
-		WithBackgroundColor(charts.ColorWhite)
+		WithBackgroundColor(charts.ColorWhite).
+		WithTextColor(charts.ColorBlack)
 ```
