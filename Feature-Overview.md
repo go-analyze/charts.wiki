@@ -1,8 +1,8 @@
-**Under Construction...**
-
 This is a non-exhaustive list demonstrating the flexibility and wide range of features our chart library offers. If you want to see something, or want to ask if something is supported, ask by [opening an issue](https://github.com/go-analyze/charts/issues). 
 
 # Chart Types
+
+Our currently supported chart types are: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `radar`, `funnel` and `table`.
 
 ## Line Charts
 
