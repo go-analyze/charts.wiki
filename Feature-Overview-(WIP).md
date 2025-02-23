@@ -331,13 +331,22 @@ Our go module can also be used to generate tables, which can either be used alon
 
 Charts can display a title and subtext using the `Title` field in chart options.
 
-<!-- TODO: Demonstrate basic title example -->
+```go
+opt.Title = charts.TitleOption{
+	Text:             "Rainfall vs Evaporation",
+	Subtext:          "(Fake Data)",
+	FontStyle:        charts.NewFontStyleWithSize(16),
+	SubtextFontStyle: charts.NewFontStyleWithSize(10),
+}
+```
 
 #### Title Positioning
 
 Titles can be positioned anywhere on the chart using the `Offset` field. They support both x and y offsets by percent, pixels, or name.
 
-<!-- TODO: Demonstrate different title positions -->
+```go
+opt.Title.Offset = charts.OffsetCenter
+```
 
 
 ## Legend
@@ -346,60 +355,62 @@ Titles can be positioned anywhere on the chart using the `Offset` field. They su
 
 The legend shows labels for each series, helping users correlate colors to data.
 
-<!-- TODO: Demonstrate basic legend example -->
+```go
+opt.Legend = charts.LegendOption{
+	SeriesNames: []string{
+		"Search Engine", "Direct", "Email", "Union Ads", "Video Ads",
+	},
+	FontStyle: charts.NewFontStyleWithSize(10),
+}
+```
 
 ### Vertical Legend Layout and Alignment
 
 Change the legend orientation using the `Vertical` field. This is particularly useful for long series lists.
 
-<!-- TODO: Demonstrate vertical legend layout -->
+```go
+opt.Legend.Vertical = charts.Ptr(true)
+```
+
+(See above examples [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
 
 ### Legend Positioning
 
-Legends can be positioned anywhere on the chart using the `Offset` field, or use standard positions like 'left', 'right', 'top', or 'bottom'.
+Legends can be positioned anywhere on the chart using the `Offset` field, or use standard positions like 'left', 'right', 'top', or 'bottom', percentages, or absolute positions. The constants `OffsetCenter`, `OffsetRight`, etc, help make it easier to reference common cases
 
-<!-- TODO: Demonstrate different legend positions -->
+```go
+opt.Legend.Offset: charts.OffsetStr{
+	Left: "80%",
+	Top:  charts.PositionBottom,
+}
+```
 
+(See above examples [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
 
 ## X-Axis
-
-### Basic X-Axis Example
-
-The X-Axis shows the start and end of your data samples.
-
-<!-- TODO: Demonstrate basic x-axis example -->
-
-### Axis Position
-
-Position the x-axis at the top or bottom of the chart using the `Position` field.
-
-<!-- TODO: Demonstrate different x-axis positions -->
 
 ### Label Rotation and Fonts
 
 Rotate x-axis labels by a specified radian value using `LabelRotation`. Useful for long labels that might overlap.
 
-<!-- TODO: Demonstrate label rotation example -->
+[Custom Line Chart](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-9-custom):
+```go
+opt.XAxis.LabelRotation = charts.DegreesToRadians(45)
+```
+![line-chart-9-custom](https://github.com/user-attachments/assets/fdb272ad-c526-4de1-b1ec-343c5c8b6279)
+
 
 ## Y-Axis
-
-### Basic Y-Axis Example
-
-The Y-Axis typically shows the scale of your data.
-
-<!-- TODO: Link and demonstrate basic y-axis example -->
 
 ### Custom Label Format
 
 You can change how the axis labels are created using a ValueFormatter.
 
-<!-- TODO: Demonstrate custom y-axis labels example -->
-
-### Axis Position
-
-Position the y-axis on the left or right side of the chart using the `Position` field.
-
-<!-- TODO: Demonstrate different y-axis positions -->
+```go
+opt.YAxis[0].ValueFormatter = func(f float64) string {
+	return charts.FormatValueHumanizeShort(f, 1, true)
+}
+```
 
 ### Value Range and Label Frequency
 
@@ -407,7 +418,11 @@ Our library tries to pick a minimum and maximum value which clearly shows the sc
 
 You can explicitly set the minimum and maximum values for the y-axis using the `Min` and `Max` fields to better control this. You can also hint to the library how many labels should be rendered.
 
-<!-- TODO: Demonstrate value range example -->
+```go
+opt.YAxis[0].Min = charts.Ptr(0.0)
+opt.YAxis[0].LabelCount = charts.Ptr(6)
+```
+
 
 ## Themes
 
