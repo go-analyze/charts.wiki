@@ -1,5 +1,15 @@
-This is a non-exhaustive list demonstrating the flexibility and wide range of features our chart library offers. If you want to see something, or want to ask if something is supported, ask by [opening an issue](https://github.com/go-analyze/charts/issues). 
+This is a non-exhaustive list demonstrating the flexibility and wide range of features our chart library offers. If you want to see something, or want to ask if something is supported, ask by [opening an issue](https://github.com/go-analyze/charts/issues).
 
+# Output Formats
+
+We currently can render charts to `png` (default), `jpg`, or `svg` (XML vector image, often used in web). The output type can be specified when constructing the `Painter`. For example to render a `jpg` file, construct the painter as follows:
+```go
+p := charts.NewPainter(charts.PainterOptions{
+	OutputFormat: charts.ChartOutputJPG,
+	Width:        800,
+	Height:       600,
+})
+```
 # Chart Types
 
 Our currently supported chart types are: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `radar`, `funnel` and `table`.
