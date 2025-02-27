@@ -399,6 +399,16 @@ opt.Legend.Offset: charts.OffsetStr{
 
 ## X-Axis
 
+### X-Axis Title
+
+You can optionally specify a title which will be rendered below the x-axis.
+```go
+opt.XAxis.Title = "x-axis"
+opt.XAxis.TitleFontStyle.FontColor = ColorNavy
+opt.XAxis.TitleFontStyle.FontSize = 18
+```
+![line-xaxis_title](https://github.com/user-attachments/assets/444dc7b7-1cb6-4e9a-9693-827cf90fed94)
+
 ### Label Rotation and Fonts
 
 Rotate x-axis labels by a specified radian value using `LabelRotation`. Useful for long labels that might overlap.
@@ -411,6 +421,18 @@ opt.XAxis.LabelRotation = charts.DegreesToRadians(45)
 
 
 ## Y-Axis
+
+### Y-Axis Title
+
+You can optionally specify a title which will be rendered left or right of the axis (as appropriate).
+```go
+opt.YAxis[0].Title = "left y-axis"
+opt.YAxis[0].TitleFontStyle.FontColor = ColorNavy
+opt.YAxis[0].TitleFontStyle.FontSize = 18
+opt.YAxis[1].Title = "right y-axis"
+opt.YAxis[1].TitleFontStyle = opt.YAxis[0].TitleFontStyle
+```
+![line-yaxis_titles](https://github.com/user-attachments/assets/709e50d6-49c3-46a3-8bd1-d6e99a7810d1)
 
 ### Custom Label Format
 
