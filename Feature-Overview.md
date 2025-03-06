@@ -321,6 +321,16 @@ A funnel chart is used to represent data as progressively decreasing segments, o
 
 ![funnel-chart-1-basic](https://github.com/user-attachments/assets/cc440472-c43a-493f-8b62-e6fc3c834ee8)
 
+## Heat Map Charts
+
+### Basic Heat Map Chart Example
+
+A heat map chart visualizes data density and patterns using color gradients, making it useful for identifying trends, correlations, and outliers in large datasets.
+
+[Basic Heat Map Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/heat_map-1-basic):
+
+![heat-map-chart-1-basic](https://github.com/user-attachments/assets/60337120-dba4-4de9-bf34-793371f6ca2c)
+
 
 ## Tables
 
