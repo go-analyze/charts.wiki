@@ -12,7 +12,7 @@ p := charts.NewPainter(charts.PainterOptions{
 ```
 # Chart Types
 
-Our currently supported chart types are: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `radar`, `funnel` and `table`.
+Our currently supported chart types are: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel` and `table`.
 
 ## Line Charts
 
@@ -298,6 +298,47 @@ for i := range opt.SeriesList {
 }
 ```
 ![pie-chart-2-series_radius](https://github.com/user-attachments/assets/08a8866f-b4dc-4e32-9de2-dce9a1285952)
+
+### Segment Gap Example
+
+You can configure a small gap between slice segments using the `SegmentGap` field.
+
+[Pie Chart Segment Gap Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-3-gap):
+```go
+opt.SegmentGap = 16
+```
+![pie-chart-3-gap](https://github.com/user-attachments/assets/107ca11a-e763-43bc-98a1-bf56578d9652)
+
+
+## Doughnut Charts
+
+### Basic Doughnut Chart Example
+
+A doughnut chart is a pie chart with the center cut out, putting the series in a circle or ring. In cases where there are few items in the series, it can provide a more concise option compared to a pie chart.
+
+[Basic Doughnut Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-1-basic):
+
+![doughnut-chart-1-basic](https://github.com/user-attachments/assets/fd238a01-d7ad-4fad-9ab8-2cd121d02580)
+
+### Center Labels
+
+The center of the doughnut can be used to place the labels, allowing for a more square and tight chart layout.
+
+[Doughnut Chart Styles Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-2-styles):
+```go
+opt.CenterValues = "labels"
+```
+![doughnut-chart-2-styles-labels](https://github.com/user-attachments/assets/eb45d8ba-3f71-4b88-ac05-c6b49cc91524)
+
+### Segment Gap Example
+
+You can configure a small gap between slice segments using the `SegmentGap` field.
+
+[Doughnut Chart Styles Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-2-styles):
+```go
+opt.SegmentGap = 16
+```
+![doughnut-chart-2-styles-gap](https://github.com/user-attachments/assets/52e47906-5d9a-4c4c-9fb8-0c6a0af77627)
 
 
 ## Radar Charts
