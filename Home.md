@@ -11,6 +11,7 @@ This wiki serves as a complement to the **[README](https://github.com/go-analyze
   - [Bar Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#bar-charts)
   - [Horizontal Bar Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#horizontal-bar-charts)
   - [Pie Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#pie-charts)
+  - [Doughnut Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#doughnut-charts)
   - [Radar Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#radar-charts)
   - [Funnel Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#funnel-charts)
   - [Heat Map Chart](https://github.com/go-analyze/charts/wiki/Feature-Overview#heat-map-charts)
