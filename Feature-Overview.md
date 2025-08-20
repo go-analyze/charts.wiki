@@ -1,8 +1,8 @@
-This is a non-exhaustive list demonstrating the flexibility and wide range of features our chart library offers. If you want to see something, or want to ask if something is supported, ask by [opening an issue](https://github.com/go-analyze/charts/issues).
+This non-exhaustive list demonstrates our chart library's flexibility and feature range. To request a new feature [open an issue](https://github.com/go-analyze/charts/issues/new?template=feature_request.md).
 
 # Output Formats
 
-We currently can render charts to `png` (default), `jpg`, or `svg` (XML vector image, often used in web). The output type can be specified when constructing the `Painter`. For example to render a `jpg` file, construct the painter as follows:
+Charts can be rendered to `png` (default), `jpg`, or `svg` (XML vector image for web). Specify the output type when constructing the `Painter`. For example, to render a `jpg` file:
 ```go
 p := charts.NewPainter(charts.PainterOptions{
 	OutputFormat: charts.ChartOutputJPG,
@@ -12,13 +12,13 @@ p := charts.NewPainter(charts.PainterOptions{
 ```
 # Chart Types
 
-Our currently supported chart types are: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel` and `table`.
+Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel` and `table`.
 
 ## Line Charts
 
 ### Basic Line Chart Example
 
-A basic line chart visualizes data points connected by a continuous line, representing trends over time or another dimension.
+A line chart visualizes data points connected by a continuous line, showing trends over time or another dimension.
 
 [Basic Line Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-1-basic):
 
@@ -26,7 +26,7 @@ A basic line chart visualizes data points connected by a continuous line, repres
 
 ### Line Chart Point Symbols
 
-Point symbols indicate specific data points on the line chart. They can be customized with different shapes such as circles, dots, squares, and diamonds using the `Symbol` field in the series configuration.
+Point symbols mark data points on the line. Customize shapes (`circle`, `dot`, `square`, `diamond`, `none`) using the `Symbol` field in the series configuration.
 
 [Line Chart Symbol Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-2-symbols):
 ```go
@@ -40,11 +40,11 @@ opt.SeriesList[3].Symbol = charts.SymbolDot
 
 #### Smoothed Lines
 
-Lines can be smoothed using `StrokeSmoothingTension`, which controls the curvature of the line between data points. Values closer to 0 produce sharper lines, while values closer to 1 create smoother curves.
+Lines can be smoothed using `StrokeSmoothingTension` (0-1). Values near 0 create straight lines, values near 1 create heavily smoothed curves.
 
-The thickness of the line can be adjusted using `LineStrokeWidth`.
+Adjust line thickness using `LineStrokeWidth`.
 
-[Thick Smooth Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-6-smooth):
+[Thick Smooth Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-3-smooth):
 ```go
 opt.Symbol = charts.SymbolNone
 opt.LineStrokeWidth = 4.0
@@ -54,9 +54,9 @@ opt.StrokeSmoothingTension = 0.9
 
 ### Mark Points and Mark Lines
 
-Mark points highlight specific data points with symbols, while mark lines draw horizontal lines at those points. Configured using the `MarkPoint` or `MarkLine` field on the `LineSeries` struct.
+Mark points highlight specific data points, while mark lines draw horizontal lines at those points. Configure using `MarkPoint` or `MarkLine` on the `LineSeries` struct.
 
-[Thick Smooth Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-4-mark):
+[Mark Point and Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-4-mark):
 ```go
 for i := range opt.SeriesList {
 	opt.SeriesList[i].MarkPoint = charts.NewMarkPoint(charts.SeriesMarkTypeMax)
@@ -70,7 +70,7 @@ for i := range opt.SeriesList {
 
 ### Line Chart Fill Area
 
-Filling the area under the line enhances visual distinction and can be enabled using `FillArea`. The transparency of the fill can be adjusted using `FillOpacity`, which accepts values from 0 (fully transparent) to 255 (fully opaque).
+Fill the area under lines for enhanced visual distinction by setting the `FillArea` field. The transparency of the fill can be adjusted with `FillOpacity` (0-255: 0=fully transparent, 255=fully opaque).
 
 [Line Area Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-5-area):
 ```go
@@ -81,9 +81,9 @@ opt.FillOpacity = 150
 
 ### Stacked Series Line Charts
 
-Stacked series line charts layer multiple datasets, with each subsequent series building on the previous one. Enabling `StackSeries` automatically enables area filling to help visualize cumulative trends.
+Stacked series line charts layer multiple datasets, with each subsequent series building on top of the previous one. Enabling `StackSeries` automatically enables area filling to visualize cumulative trends.
 
-Also shown here are labels on each point, showing that the original value and not the sumed value is what is listed.
+Labels show original values, not summed values.
 
 [Line Stacked Series Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-6-stacked):
 ```go
@@ -93,7 +93,7 @@ StackSeries: charts.Ptr(true)
 
 ### X-Axis Boundary Gap
 
-The boundary gap determines if there should be space between the data and the edge of the chart. It can be controlled using `BoundaryGap`, with `charts.Ptr(true)` enabling padding around the data points.
+The boundary gap controls spacing between data and chart edges. Control using `BoundaryGap`, with `charts.Ptr(true)` enabling padding around data points.
 
 [Line Chart Boundary Gap Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-7-boundary_gap):
 ```go
@@ -103,7 +103,7 @@ opt.XAxis.BoundaryGap = charts.Ptr(false)
 
 ### Dual Y-Axis
 
-Dual y-axis support allows for comparing different scales of data on the same chart. You can configure two separate y-axes using the `YAxis` slice in the chart options.
+Dual y-axes helps in comparing different data scales on the same chart. Configure a second y-axis by specifying two entries on the `YAxis` slice in chart options.
 
 [Dual Y-Axis Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-8-dual_y_axis):
 ```go
@@ -118,7 +118,7 @@ opt.YAxis[1].Theme = opt.Theme.WithYAxisSeriesColor(1)
 
 ### Basic Scatter Chart Example
 
-A scatter chart displays individual data points to show relationships between variables. It is useful for identifying correlations, clusters, and outliers. It is the only chart type which can accept multiple Y-Axis points for a single X-Axis position.
+A scatter chart displays individual data points to show relationships between variables. Useful for identifying correlations, clusters, and outliers. Scatter charts are the only chart type accepting multiple y-axis points for a single x-axis position.
 
 [Basic Scatter Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-1-basic):
 
@@ -127,8 +127,7 @@ A scatter chart displays individual data points to show relationships between va
 
 ### Scatter Chart Point Symbols
 
-Scatter chart point symbols can be customized to improve readability and convey additional information. The `Symbol` property allows choosing between different shapes (`circle`, `dot`, `square`, `diamond`), while `SymbolSize` adjusts the size of points. These can be used to ensure legibility of your chart in a way that works with your data density.
-
+Customize point symbols for improved readability. `Symbol` sets the shape (`circle`, `dot`, `square`, `diamond`), and `SymbolSize` adjusts the size. Use these to ensure chart legibility based on data density.
 
 [Series Specific Symbol Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-2-symbols):
 ```go
@@ -147,9 +146,9 @@ Trend lines help reveal patterns in scatter plots by fitting a line through the 
 - "Linear": Fits a straight line to the data
 - "Cubic": Creates a smooth curve that follows the data trends
 
-Each trend line can be customized with different colors, line widths, and smoothing levels.
+Customize each trend line with different colors, widths, and smoothing levels.
 
-Mark Lines are also supported in the same way shown in `Line Charts` above.
+Mark Lines are also supported as shown in `Line Charts` above.
 
 [Trend and Mark Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-3-dense_data):
 ```go
@@ -171,7 +170,7 @@ series[1].MarkLine = charts.NewMarkLine(charts.SeriesMarkTypeMax)
 
 ### Basic Bar Chart Example
 
-A basic bar chart represents categorical data with rectangular bars, where the length of each bar is proportional to the value it represents.
+A bar chart represents categorical data with rectangular bars. Bar length is proportional to the value it represents.
 
 [Basic Bar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-1-basic):
 
@@ -179,7 +178,7 @@ A basic bar chart represents categorical data with rectangular bars, where the l
 
 ### Bar Width and Margins
 
-Bar dimensions can be controlled using `BarWidth` for individual bar width and `BarMargin` for spacing between bars.
+Control bar dimensions using `BarWidth` for individual width and `BarMargin` for spacing between bars.
 
 [Bar Size and Margin Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-2-size_margin):
 ```go
@@ -192,16 +191,16 @@ opt.BarMargin = charts.Ptr(0.0)
 
 ### Rounded Bar Caps
 
-Bars can be styled with rounded tops by enabling `RoundedBarCaps`, giving the chart a softer visual appearance.
+Style bars with rounded tops using `RoundedBarCaps` for a softer visual appearance.
 
-(see Label Positioning example below to for example)
+(see Label Positioning example below)
 ```go
 opt.RoundedBarCaps = charts.Ptr(true)
 ```
 
 ### Label Positioning
 
-Labels can be positioned at different locations relative to the bars using `SeriesLabelPosition`.
+Position labels at different locations relative to bars using `SeriesLabelPosition`.
 
 [Bar Chart Series Label Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-3-label_position-round_caps):
 ```go
@@ -211,7 +210,7 @@ opt.SeriesLabelPosition = charts.PositionBottom
 
 ### Mark Points and Mark Lines
 
-Mark Points and Mark Line's can be be configured on bar charts similar to Line and Scatter charts above.
+Configure Mark Points and Mark Lines on bar charts similar to Line and Scatter charts.
 
 [Bar Chart Mark Point and Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-4-mark):
 ```go
@@ -230,7 +229,7 @@ opt.SeriesList[1].MarkPoint.AddPoints(
 
 ### Stacked Series Bar Charts
 
-Stacked bar charts combine multiple series into single bars that show cumulative totals. This is enabled using `StackSeries`, which layers each series on top of the previous one.
+Stacked bar charts combine multiple series into single bars showing cumulative totals. Enable using `StackSeries`, which layers each series on top of the previous one.
 
 [Bar Chart Stacked Series Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-5-stacked):
 ```go
@@ -243,7 +242,7 @@ opt.StackSeries = charts.Ptr(true)
 
 ### Basic Horizontal Bar Chart Example
 
-A horizontal bar chart displays categories along the vertical axis with values extending horizontally.
+A horizontal bar chart displays categories along the vertical axis with horizontal value extensions.
 
 [Basic Horizontal Bar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/horizontal_bar_chart-1-basic):
 
@@ -251,7 +250,7 @@ A horizontal bar chart displays categories along the vertical axis with values e
 
 ### Bar Height and Margins
 
-Horizontal bar dimensions can be controlled using `BarHeight` for individual bar height and `BarMargin` for spacing between bars.
+Control horizontal bar dimensions using `BarHeight` for individual height and `BarMargin` for spacing between bars.
 
 [Horizontal Bar Size and Margin Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/horizontal_bar_chart-2-size_margin):
 ```go
@@ -262,9 +261,9 @@ opt.BarMargin = charts.Ptr(0.0)
 
 ### Mark Lines
 
-Mark lines draw horizontal or vertical lines at specific data points, helping to highlight important values. These can be configured by setting the `HorizontalBarSeries.MarkLine` field.
+Mark lines draw lines at specific data points to highlight important values. Configure through `HorizontalBarSeries.MarkLine`.
 
-[Horizontal Bar Chart Mark Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/bar_chart-3-mark):
+[Horizontal Bar Chart Mark Line Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/horizontal_bar_chart-3-mark):
 ```go
 opt.SeriesList[0].MarkLine.AddLines(charts.SeriesMarkTypeMax)
 opt.SeriesList[1].MarkLine.AddLines(charts.SeriesMarkTypeMax)
@@ -278,7 +277,7 @@ opt.SeriesList[1].MarkLine.AddLines(charts.SeriesMarkTypeMax)
 
 A pie chart is a circular chart divided into slices, where each slice represents a proportion of the whole. Each section's angle corresponds to its percentage of the total value.
 
-Unlike most charts (funnel being the other exception), the data series is not sampled. Instead each series has a single value. This charge highlights the relative sizes of different categories (ie Series) within a dataset.
+Unlike most charts (funnel being the exception), data series are not sampled. Each series has a single value. This chart highlights relative sizes of different categories within a dataset.
 
 [Basic Pie Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-1-basic):
 
@@ -286,7 +285,7 @@ Unlike most charts (funnel being the other exception), the data series is not sa
 
 ### Radius Example
 
-The radius of the pie chart can be set globally using `Radius` in the chart options or per-slice by setting the `Radius` field in individual `PieSeries.Radius` field.
+Set the pie chart radius globally with `Radius` in chart options or per-slice with the `PieSeries.Radius` field.
 
 [Pie Chart Radius Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-2-series_radius):
 ```go
@@ -301,7 +300,7 @@ for i := range opt.SeriesList {
 
 ### Segment Gap Example
 
-You can configure a small gap between slice segments using the `SegmentGap` field.
+Configure gaps between slice segments using the `SegmentGap` field.
 
 [Pie Chart Segment Gap Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/pie_chart-3-gap):
 ```go
@@ -314,7 +313,7 @@ opt.SegmentGap = 16
 
 ### Basic Doughnut Chart Example
 
-A doughnut chart is a pie chart with the center cut out, putting the series in a circle or ring. In cases where there are few items in the series, it can provide a more concise option compared to a pie chart.
+A doughnut chart is a pie chart with the center cut out, displaying series in a ring. For series with few items, it provides a more concise option than pie charts.
 
 [Basic Doughnut Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-1-basic):
 
@@ -322,7 +321,7 @@ A doughnut chart is a pie chart with the center cut out, putting the series in a
 
 ### Center Labels
 
-The center of the doughnut can be used to place the labels, allowing for a more square and tight chart layout.
+The doughnut center can display labels, allowing for a more compact chart layout.
 
 [Doughnut Chart Styles Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-2-styles):
 ```go
@@ -332,7 +331,7 @@ opt.CenterValues = "labels"
 
 ### Segment Gap Example
 
-You can configure a small gap between slice segments using the `SegmentGap` field.
+Configure a gap between segments using the `SegmentGap` field.
 
 [Doughnut Chart Styles Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/doughnut_chart-2-styles):
 ```go
@@ -345,7 +344,7 @@ opt.SegmentGap = 16
 
 ### Basic Radar Chart Example
 
-A radar chart, also known as a spider or web chart, is used to visualize multivariate data across multiple dimensions. Each axis represents a different variable, and data points are connected to form a polygon. This chart type is especially useful for comparing multiple entities across a common set of metrics.
+A radar chart (spider or web chart) visualizes multivariate data across multiple dimensions. Each axis represents a variable, and points are connected to form a polygon. Especially useful for comparing entities across common metrics.
 
 [Basic Radar Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/radar_chart-1-basic):
 
@@ -356,7 +355,7 @@ A radar chart, also known as a spider or web chart, is used to visualize multiva
 
 ### Basic Funnel Chart Example
 
-A funnel chart is used to represent data as progressively decreasing segments, often illustrating a process flow, such as sales conversion rates or user drop-offs. The widest part represents the initial stage, with subsequent stages narrowing down based on their respective values.
+A funnel chart represents data as progressively decreasing segments, often illustrating process flows like sales conversion rates or user drop-offs. The widest part represents the initial stage, with subsequent stages narrowing based on values.
 
 [Basic Funnel Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/funnel_chart-1-basic):
 
@@ -366,7 +365,7 @@ A funnel chart is used to represent data as progressively decreasing segments, o
 
 ### Basic Heat Map Chart Example
 
-A heat map chart visualizes data density and patterns using color gradients, making it useful for identifying trends, correlations, and outliers in large datasets.
+A heat map visualizes data density and patterns using color gradients. Useful for identifying trends, correlations, and outliers in large datasets.
 
 [Basic Heat Map Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/heat_map-1-basic):
 
@@ -390,7 +389,7 @@ Our go module can also be used to generate tables, which can either be used alon
 
 ### Basic Title Example
 
-Charts can display a title and subtext using the `Title` field in chart options.
+Display chart titles and subtext using the `Title` field in chart options.
 
 ```go
 opt.Title = charts.TitleOption{
@@ -403,7 +402,7 @@ opt.Title = charts.TitleOption{
 
 #### Title Positioning
 
-Titles can be positioned anywhere on the chart using the `Offset` field. They support both x and y offsets by percent, pixels, or name.
+Position titles with the `Offset` field, using percent, pixels, or name.
 
 ```go
 opt.Title.Offset = charts.OffsetCenter
@@ -414,7 +413,7 @@ opt.Title.Offset = charts.OffsetCenter
 
 ### Basic Legend Example
 
-The legend shows labels for each series, helping users correlate colors to data.
+The legend shows series labels, helping users correlate colors to data.
 
 ```go
 opt.Legend = charts.LegendOption{
@@ -427,17 +426,17 @@ opt.Legend = charts.LegendOption{
 
 ### Vertical Legend Layout and Alignment
 
-Change the legend orientation using the `Vertical` field. This is particularly useful for long series lists.
+Change legend orientation with the `Vertical` field. Particularly useful for long series lists.
 
 ```go
 opt.Legend.Vertical = charts.Ptr(true)
 ```
 
-(See above examples [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
+(See above examples: [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
 
 ### Legend Positioning
 
-Legends can be positioned anywhere on the chart using the `Offset` field, or use standard positions like 'left', 'right', 'top', or 'bottom', percentages, or absolute positions. The constants `OffsetCenter`, `OffsetRight`, etc, help make it easier to reference common cases
+Position legends with the `Offset` field with standard positions (`left`, `right`, `top`, `bottom`), percentages, or absolute values. Constants like `OffsetCenter` or `OffsetRight` simplify common cases.
 
 ```go
 opt.Legend.Offset: charts.OffsetStr{
@@ -446,13 +445,13 @@ opt.Legend.Offset: charts.OffsetStr{
 }
 ```
 
-(See above examples [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
+(See above examples: [Scatter](https://github.com/go-analyze/charts/wiki/Feature-Overview#trend-lines-and-mark-lines), [Pie](https://github.com/go-analyze/charts/wiki/Feature-Overview#basic-pie-chart-example))
 
 ## X-Axis
 
 ### X-Axis Title
 
-You can optionally specify a title which will be rendered below the x-axis.
+Optionally specify a title to be rendered below the x-axis.
 ```go
 opt.XAxis.Title = "x-axis"
 opt.XAxis.TitleFontStyle.FontColor = ColorNavy
@@ -462,7 +461,7 @@ opt.XAxis.TitleFontStyle.FontSize = 18
 
 ### Label Rotation and Fonts
 
-Rotate x-axis labels by a specified radian value using `LabelRotation`. Useful for long labels that might overlap.
+Rotate x-axis labels using `LabelRotation` (radian value). Useful for long labels that might overlap.
 
 [Custom Line Chart](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-9-custom):
 ```go
@@ -475,7 +474,7 @@ opt.XAxis.LabelRotation = charts.DegreesToRadians(45)
 
 ### Y-Axis Title
 
-You can optionally specify a title which will be rendered left or right of the axis (as appropriate).
+Optionally specify a title rendered left or right of the y-axis.
 ```go
 opt.YAxis[0].Title = "left y-axis"
 opt.YAxis[0].TitleFontStyle.FontColor = ColorNavy
@@ -487,7 +486,7 @@ opt.YAxis[1].TitleFontStyle = opt.YAxis[0].TitleFontStyle
 
 ### Custom Label Format
 
-You can change how the axis labels are created using a ValueFormatter.
+Customize axis labels with a `ValueFormatter`.
 
 ```go
 opt.YAxis[0].ValueFormatter = func(f float64) string {
@@ -497,9 +496,9 @@ opt.YAxis[0].ValueFormatter = func(f float64) string {
 
 ### Value Range and Label Frequency
 
-Our library tries to pick a minimum and maximum value which clearly shows the scale of the data, as well as produces human friendly unit or scale.
+Our library selects minimum and maximum values that clearly show the data scale and produce human-friendly units.
 
-You can explicitly set the minimum and maximum values for the y-axis using the `Min` and `Max` fields to better control this. You can also hint to the library how many labels should be rendered.
+Explicitly set y-axis minimum and maximum values using `Min` and `Max` fields for better control. You can also hint to the library how many labels should be rendered.
 
 ```go
 opt.YAxis[0].Min = charts.Ptr(0.0)
@@ -511,7 +510,7 @@ opt.YAxis[0].LabelCount = charts.Ptr(6)
 
 Themes offer the ability to configure the color styling across your charts.
 
-### Built In Light Themes
+### Built-in Light Themes
 
 #### `light`
 
@@ -553,7 +552,7 @@ Themes offer the ability to configure the color styling across your charts.
 
 ![theme-light-summer](https://github.com/user-attachments/assets/7488c92b-b8d4-483f-9a2c-1639489251e4)
 
-### Built In Dark Themes
+### Built-in Dark Themes
 
 #### `dark`
 
@@ -581,7 +580,7 @@ Themes offer the ability to configure the color styling across your charts.
 
 ### Customizing Themes
 
-Themes are designed to allow easy customization of specific features. For example the `winter` theme has a slightly blue background color and blue text. If you wanted it with a `white` background color and simpler black text you can easily adjust the theme using the following:
+Themes are designed for easy customization. For example, the `winter` theme has a light blue background and blue text. To use a `white` background with black text, adjust the theme as follows:
 
 ```go
 theme := charts.GetTheme(charts.ThemeWinter).

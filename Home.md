@@ -1,6 +1,6 @@
 **Welcome to the `go-analyze/charts` wiki!**
 
-This wiki serves as a complement to the **[README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts)** documentation. If you're looking for a solution for generating charts within Go, start with our [README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts) and if you want to see specific chart configuration and implementations, check out our [examples](https://github.com/go-analyze/charts/tree/main/examples).
+This wiki complements the **[README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts)** documentation. Start with our [README](https://github.com/go-analyze/charts/blob/main/README.md#go-analyzecharts) and [Feature Overview](https://github.com/go-analyze/charts/wiki/Feature-Overview), then when ready to implement you can see more specific configurations and implementations within our [examples](https://github.com/go-analyze/charts/tree/main/examples).
 
 ## Feature Guide Outline
 
@@ -28,8 +28,8 @@ This wiki serves as a complement to the **[README](https://github.com/go-analyze
 
 ## API Migration Guides
 
-`go-analyze/charts` is a fork from [vicanso/go-charts](https://github.com/vicanso/go-charts) and [wcharczuk/go-chart](https://github.com/wcharczuk/go-chart). If you are a user of either project, we encourage you to check out our migration guide to understand change by change how our fork is looking to improve the user experience of making graphs in go:
+`go-analyze/charts` is a fork from the archived [vicanso/go-charts](https://github.com/vicanso/go-charts) and archived [wcharczuk/go-chart](https://github.com/wcharczuk/go-chart). If you were a user of either project, check our migration guide to understand how our fork improves the user experience for creating graphs in Go:
 * [`vicanso/go-charts` Migration Guide](https://github.com/go-analyze/charts/wiki/vicanso-go%E2%80%90charts-Migration-Guide)
 * [`wcharczuk/go-chart` Migration Guide](https://github.com/go-analyze/charts/wiki/wcharczuk-go%E2%80%90chart-Migration-Guide)
 
-Because our API is still evolving, if you're an existing `go-analyze/charts` user you can stay up to date by following our detailed [Version Migration Guide](https://github.com/go-analyze/charts/wiki/Version-Migration-Guide).
+Since our API continues to evolve, existing `go-analyze/charts` users can stay current by following our detailed [Version Migration Guide](https://github.com/go-analyze/charts/wiki/Version-Migration-Guide).
