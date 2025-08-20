@@ -1,5 +1,13 @@
 This page serves as the migration guide of how to update between `go-analyze/charts` versions. Older versions are at the bottom of the page, follow the steps between each version to get to the currently supported version.
 
+## `v0.5.X` → `v0.6.X` PLANNED CHANGES:
+
+These are API changes expected in v0.6.0, if these are an issue or you have an opinion on these please open an Issue to discuss.
+
+* `Default` constants in `chartdraw` package currently marked for deprecation removed
+* `Font` removed from chart configuration structs: `BarChartOption`, `FunnelChartOption`, `HeatMapOption`, `HorizontalBarChartOption`, `LineChartOption`, `PieChartOption`, `RadarChartOption`, `ScatterChartOption` - Set the font on specific elements (like Series.Label or Title)
+* `YAxisOption.Formatter` removed in favor of `ValueFormatter` function.
+
 ## `v0.4.X` → `v0.5.X`
 
 * Go minimum version updated to 1.18 to enable the use of generics.
