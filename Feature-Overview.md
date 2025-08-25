@@ -544,7 +544,7 @@ The library provides several pre-built formatters for common use cases:
 
 [Top N Labels Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-4-top_n_labels):
 
-<!-- Insert scatter_chart-4-top_n_labels example chart image here -->
+<img width="800" height="500" alt="scatter-chart-4-top-n-labels" src="https://github.com/user-attachments/assets/b8b1485e-a17a-404a-8884-3456c85ebc25" />
 
 #### Gradient Label Colors
 - **`LabelFormatterGradientGreenRed(values)`**: Colors labels from green (minimum) to red (maximum)
@@ -553,7 +553,7 @@ The library provides several pre-built formatters for common use cases:
 
 [Gradient Label Colors Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-10-gradient_labels):
 
-<!-- Insert line_chart-10-gradient_labels example chart image here -->
+<img width="800" height="500" alt="line-chart-10-gradient-labels" src="https://github.com/user-attachments/assets/1646a3f6-6db4-43d5-9fa6-7130cf325088" />
 
 ### Advanced Label Styling
 
