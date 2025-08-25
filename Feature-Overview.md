@@ -553,7 +553,7 @@ The library provides several pre-built formatters for common use cases:
 
 [Gradient Label Colors Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-10-gradient_labels):
 
-<img width="800" height="500" alt="line-chart-10-gradient-labels" src="https://github.com/user-attachments/assets/1646a3f6-6db4-43d5-9fa6-7130cf325088" />
+<img width="800" height="500" alt="line-chart-10-gradient-labels" src="https://github.com/user-attachments/assets/0ed188d4-7f15-4971-8bf4-478e77d2959c" />
 
 ### Advanced Label Styling
 
