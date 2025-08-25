@@ -506,6 +506,75 @@ opt.YAxis[0].LabelCount = charts.Ptr(6)
 ```
 
 
+## Series Data Labels
+
+Series data labels allow you to display values directly on chart elements, providing immediate context for data points. Labels can be shown or hidden on a per-series basis and support extensive formatting customization through the `LabelFormatter` on the `SeriesLabel` struct.
+
+### Basic Label Control
+
+Control label visibility using the `Show` field in `SeriesLabel`:
+
+```go
+opt.SeriesList[0].Label.Show = charts.Ptr(true)  // Show labels
+opt.SeriesList[1].Label.Show = charts.Ptr(false) // Hide labels
+```
+
+### Label Formatting with LabelFormatter
+
+The `LabelFormatter` provides complete control over label content and per-point styling. It's a function that takes the data point index, series name, and value, returning the label text and optional styling.
+
+```go
+opt.SeriesList[0].Label.LabelFormatter = func(index int, name string, val float64) (string, *charts.LabelStyle) {
+    return fmt.Sprintf("%.1f", val), &charts.LabelStyle{
+        FontStyle: charts.FontStyle{FontColor: charts.ColorRed},
+    }
+}
+```
+
+### Built-in LabelFormatter Helpers
+
+The library provides several pre-built formatters for common use cases:
+
+#### Threshold Filtering
+- **`LabelFormatterThresholdMin(threshold)`**: Only shows labels for values above the specified threshold
+- **`LabelFormatterThresholdMax(threshold)`**: Only shows labels for values at or below the specified threshold
+
+#### Top N Values
+- **`LabelFormatterTopN(values, n)`**: Shows labels only for the top N highest values in the dataset
+
+[Top N Labels Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-4-top_n_labels):
+
+<!-- Insert scatter_chart-4-top_n_labels example chart image here -->
+
+#### Gradient Label Colors
+- **`LabelFormatterGradientGreenRed(values)`**: Colors labels from green (minimum) to red (maximum)
+- **`LabelFormatterGradientRedGreen(values)`**: Colors labels from red (minimum) to green (maximum)
+- **`LabelFormatterGradientColor(values, colors...)`**: Colors labels with a custom gradient between multiple colors
+
+[Gradient Label Colors Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-10-gradient_labels):
+
+<!-- Insert line_chart-10-gradient_labels example chart image here -->
+
+### Advanced Label Styling
+
+Individual labels can override default styling by returning a `LabelStyle` from the `LabelFormatter`. This includes:
+
+- Font properties (color, size, family)
+- Background colors with optional corner radius
+- Border styling (color and width)
+
+```go
+opt.SeriesList[0].Label.LabelFormatter = func(index int, name string, val float64) (string, *charts.LabelStyle) {
+    return fmt.Sprintf("%.1f", val), &charts.LabelStyle{
+        FontStyle:       charts.FontStyle{FontColor: charts.ColorWhite},
+        BackgroundColor: charts.ColorBlue,
+        CornerRadius:    4,
+        BorderColor:     charts.ColorNavy,
+        BorderWidth:     1.0,
+    }
+}
+```
+
 ## Themes
 
 Themes offer the ability to configure the color styling across your charts.
