@@ -12,7 +12,7 @@ p := charts.NewPainter(charts.PainterOptions{
 ```
 # Chart Types
 
-Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel` and `table`.
+Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel`, `candlestick` and `table`.
 
 ## Line Charts
 
@@ -350,6 +350,37 @@ A radar chart (spider or web chart) visualizes multivariate data across multiple
 
 ![radar-chart-1-basic](https://github.com/user-attachments/assets/8123c8be-9f27-4802-8d55-ff41463ee381)
 
+
+## Candlestick Charts
+
+### Basic Candlestick Chart Example
+
+A candlestick chart displays OHLC (Open, High, Low, Close) data to visualize price movements over time. Each candlestick shows the opening and closing prices as a body, with wicks extending to show the high and low prices. Commonly used in financial markets for technical analysis.
+
+[Basic Candlestick Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/candlestick_chart-1-basic):
+
+![candlestick-chart-1-basic](https://github.com/user-attachments/assets/candlestick-chart-basic)
+
+### Pattern Detection
+
+Automatic detection of common candlestick patterns helps identify potential market reversals and continuations.
+
+[Pattern Detection Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/candlestick_chart-4-patterns):
+```go
+opt.SeriesList[0].PatternConfig = (&charts.CandlestickPatternConfig{}).
+    WithPatternsCore() // Enable core patterns
+// Or use WithPatternsAll() for all patterns
+```
+
+### Candlestick Aggregation
+
+Aggregate candlestick data from smaller time periods into larger ones. Useful for viewing different time frames of the same data, such as converting 1-minute candles to 5-minute or hourly candles.
+
+[Aggregation Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/candlestick_chart-5-aggregation):
+```go
+minuteSeries := charts.CandlestickSeries{Data: minuteData, Name: "1-Minute"}
+fiveMinuteSeries := charts.AggregateCandlestick(minuteSeries, 5)
+```
 
 ## Funnel Charts
 

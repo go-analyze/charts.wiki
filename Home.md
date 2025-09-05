@@ -13,6 +13,7 @@ This wiki complements the **[README](https://github.com/go-analyze/charts/blob/m
   - [Pie Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#pie-charts)
   - [Doughnut Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#doughnut-charts)
   - [Radar Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#radar-charts)
+  - [Candlestick Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#candlestick-charts)
   - [Funnel Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#funnel-charts)
   - [Heat Map Chart](https://github.com/go-analyze/charts/wiki/Feature-Overview#heat-map-charts)
   - [Tables](https://github.com/go-analyze/charts/wiki/Feature-Overview#tables)
