@@ -361,7 +361,7 @@ A candlestick chart displays OHLC (Open, High, Low, Close) data to visualize pri
 
 ![candlestick-chart-1-basic](https://github.com/user-attachments/assets/candlestick-chart-basic)
 
-<img width="600" height="400" alt="candlestick_basic" src="https://github.com/user-attachments/assets/7c02d144-532c-4f58-b4ce-ff28fa14c643" />
+<img width="600" height="400" alt="candlestick_basic" src="https://github.com/user-attachments/assets/9f06adf3-ea7c-49fa-ae9c-422c1bdfdab4" />
 
 ### Pattern Detection
 
