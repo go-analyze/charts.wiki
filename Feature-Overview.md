@@ -361,6 +361,8 @@ A candlestick chart displays OHLC (Open, High, Low, Close) data to visualize pri
 
 ![candlestick-chart-1-basic](https://github.com/user-attachments/assets/candlestick-chart-basic)
 
+<img width="800" height="600" alt="candlestick_basic" src="https://github.com/user-attachments/assets/7c02d144-532c-4f58-b4ce-ff28fa14c643" />
+
 ### Pattern Detection
 
 Automatic detection of common candlestick patterns helps identify potential market reversals and continuations.
@@ -381,6 +383,7 @@ Aggregate candlestick data from smaller time periods into larger ones. Useful fo
 minuteSeries := charts.CandlestickSeries{Data: minuteData, Name: "1-Minute"}
 fiveMinuteSeries := charts.AggregateCandlestick(minuteSeries, 5)
 ```
+<img width="1200" height="800" alt="candlestick_aggregation" src="https://github.com/user-attachments/assets/67b766c0-1287-4ca3-a2f9-a9348d139493" />
 
 ## Funnel Charts
 
