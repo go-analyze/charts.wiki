@@ -578,7 +578,7 @@ The library provides several pre-built formatters for common use cases:
 
 [Top N Labels Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/scatter_chart-4-top_n_labels):
 
-<img width="800" height="500" alt="scatter-chart-4-top-n-labels" src="https://github.com/user-attachments/assets/b8b1485e-a17a-404a-8884-3456c85ebc25" />
+<img width="640" height="400" alt="scatter-chart-4-top-n-labels" src="https://github.com/user-attachments/assets/b8b1485e-a17a-404a-8884-3456c85ebc25" />
 
 #### Gradient Label Colors
 - **`LabelFormatterGradientGreenRed(values)`**: Colors labels from green (minimum) to red (maximum)
@@ -587,7 +587,7 @@ The library provides several pre-built formatters for common use cases:
 
 [Gradient Label Colors Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/line_chart-10-gradient_labels):
 
-<img width="800" height="500" alt="line-chart-10-gradient-labels" src="https://github.com/user-attachments/assets/0ed188d4-7f15-4971-8bf4-478e77d2959c" />
+<img width="640" height="400" alt="line-chart-10-gradient-labels" src="https://github.com/user-attachments/assets/0ed188d4-7f15-4971-8bf4-478e77d2959c" />
 
 ### Advanced Label Styling
 
@@ -607,6 +607,39 @@ opt.SeriesList[0].Label.LabelFormatter = func(index int, name string, val float6
         BorderWidth:     1.0,
     }
 }
+```
+
+## Layouts for Multiple Charts
+
+When creating dashboards or reports with multiple charts, layout builders eliminate the need for manual coordinate calculations or combining rendered images.
+
+### Grid-Based Layout
+
+The grid-based approach is the easiest way to create aligned, structured layouts. Define a grid with fixed columns and rows, then position cells within that grid.
+
+[Multiple Charts Layout Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/multiple_charts-1):
+
+```go
+painters, err := p.LayoutByGrid(2, 2).     // 2 columns, 2 rows
+    CellAt("topCenter", 0, 0).Span(2, 1).  // Name cell 0,0 topCenter and span across both columns
+    CellAt("bottomLeft", 0, 1).            // Name cell 0,1 bottomLeft
+    CellAt("bottomRight", 1, 1).           // Name cell 1,1 bottomRight
+    Build()
+```
+
+<img width="600" height="450" alt="multiple-charts-1" src="https://github.com/user-attachments/assets/168e38a8-af60-412e-ab0b-fb73977d9fb3" />
+
+### Row-Based Layout
+
+The row-based approach provides more flexibility for progressive layouts, particularly when vertical alignment is not desired.
+
+```go
+painters, err := p.LayoutByRows().
+    // First row: single column, 300px height
+    Height("300").EqualCols("topCenter").
+    // Second row: three equal columns that occupy the remaining vertical space
+    Row().EqualCols("bottomLeft", "bottomCenter", "bottomRight").
+    Build()
 ```
 
 ## Themes
