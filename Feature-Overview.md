@@ -636,9 +636,9 @@ The row-based approach provides more flexibility for progressive layouts, partic
 ```go
 painters, err := p.LayoutByRows().
     // First row: single column, 300px height
-    Height("300").EqualCols("topCenter").
+    Height("300").Columns("topCenter").
     // Second row: three equal columns that occupy the remaining vertical space
-    Row().EqualCols("bottomLeft", "bottomCenter", "bottomRight").
+    Row().Columns("bottomLeft", "bottomCenter", "bottomRight").
     Build()
 ```
 
