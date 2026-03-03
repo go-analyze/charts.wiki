@@ -12,7 +12,7 @@ p := charts.NewPainter(charts.PainterOptions{
 ```
 # Chart Types
 
-Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel`, `candlestick` and `table`.
+Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel`, `candlestick`, `violin` and `table`.
 
 ## Line Charts
 
@@ -405,6 +405,15 @@ A heat map visualizes data density and patterns using color gradients. Useful fo
 
 ![heat-map-chart-1-basic](https://github.com/user-attachments/assets/60337120-dba4-4de9-bf34-793371f6ca2c)
 
+## Violin Charts
+
+### Basic Violin Chart Example
+
+A violin chart allows you to show effectively 4 dimensions. Two halves allow you to show two populations as they fit into given buckets. A common example are population pyramids which show the age of a population for Men and Women.
+
+[Basic Violin Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/violin_chart-1-basic):
+
+![violin-chart-1-basic](https://github.com/user-attachments/assets/39ec522a-ab42-4aa1-a04d-3a1efaee6018)
 
 ## Tables
 
