@@ -12,7 +12,7 @@ p := charts.NewPainter(charts.PainterOptions{
 ```
 # Chart Types
 
-Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel`, `candlestick`, `violin` and `table`.
+Supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `funnel`, `candlestick`, `violin`, `heat map` and `table`.
 
 ## Line Charts
 
@@ -50,7 +50,7 @@ opt.Symbol = charts.SymbolNone
 opt.LineStrokeWidth = 4.0
 opt.StrokeSmoothingTension = 0.9
 ```
-![line-chart-6-smooth](https://github.com/user-attachments/assets/aee03de8-6a0b-49dd-80a9-85167b2b5c04)
+![line-chart-3-smooth](https://github.com/user-attachments/assets/aee03de8-6a0b-49dd-80a9-85167b2b5c04)
 
 ### Mark Points and Mark Lines
 
@@ -187,7 +187,7 @@ opt.BarWidth = 4
 ```go
 opt.BarMargin = charts.Ptr(0.0)
 ```
-![bar-chart-4-size_margin](https://github.com/user-attachments/assets/050d321a-91b3-4ef3-83a2-8d653ac5bcc5)
+![bar-chart-2-size_margin](https://github.com/user-attachments/assets/050d321a-91b3-4ef3-83a2-8d653ac5bcc5)
 
 ### Rounded Bar Caps
 
@@ -359,8 +359,6 @@ A candlestick chart displays OHLC (Open, High, Low, Close) data to visualize pri
 
 [Basic Candlestick Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/candlestick_chart-1-basic):
 
-![candlestick-chart-1-basic](https://github.com/user-attachments/assets/candlestick-chart-basic)
-
 <img width="600" height="400" alt="candlestick_basic" src="https://github.com/user-attachments/assets/9f06adf3-ea7c-49fa-ae9c-422c1bdfdab4" />
 
 ### Pattern Detection
@@ -409,7 +407,7 @@ A heat map visualizes data density and patterns using color gradients. Useful fo
 
 ### Basic Violin Chart Example
 
-A violin chart allows you to show effectively 4 dimensions. Two halves allow you to show two populations as they fit into given buckets. A common example are population pyramids which show the age of a population for Men and Women.
+A violin chart allows you to effectively show 4 dimensions. Two halves allow you to show two populations as they fit into given buckets. A common example are population pyramids which show the age of a population for Men and Women.
 
 [Basic Violin Chart Example](https://github.com/go-analyze/charts/tree/main/examples/1-Painter/violin_chart-1-basic):
 
@@ -482,7 +480,7 @@ opt.Legend.Vertical = charts.Ptr(true)
 Position legends with the `Offset` field with standard positions (`left`, `right`, `top`, `bottom`), percentages, or absolute values. Constants like `OffsetCenter` or `OffsetRight` simplify common cases.
 
 ```go
-opt.Legend.Offset: charts.OffsetStr{
+opt.Legend.Offset = charts.OffsetStr{
 	Left: "80%",
 	Top:  charts.PositionBottom,
 }

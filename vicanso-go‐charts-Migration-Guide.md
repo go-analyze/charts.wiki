@@ -4,7 +4,7 @@ This guide explains how to migrate from the archived [`vicanso/go-charts`](https
 
 We forked `vicanso/go-charts` to enhance the flexibility and readability of the charts for a wider range of data sets. Initially, we focused on improving [x-axis rendering](https://github.com/go-analyze/charts/pull/3). Since then, we have expanded unit test coverage, which has helped us find and fix numerous bugs, especially for unusual datasets.
 
-We are committed to exploring new use cases and make rendering beautiful graphs in Go easy and intuitive.
+We are committed to exploring new use cases and making rendering beautiful graphs in Go easy and intuitive.
 
 ---
 
@@ -112,7 +112,7 @@ Below are the key changes for migrating your code. They are grouped by configura
    - `LabelOffset` was a `Box` that only respected `Top` and `Left`. Now it’s a more intuitive `OffsetInt` struct, reflecting only the fields actually used (`Top`, `Left`) (see PR [#9](https://github.com/go-analyze/charts/pull/9)).
 
 3. **Horizontal Legend Without Title Behavior** (see PR [#25](https://github.com/go-analyze/charts/pull/25))
-  - When a legend is present without a title, `vicanso/go‐charts` would overlap the legend with the chart data. We now space the chart below the legend. To restore the old behavior, set `LegendOption.OverlayChart` to `*true`.
+  - When a legend is present without a title, `vicanso/go‐charts` would overlap the legend with the chart data. We now space the chart below the legend. To restore the old behavior, set `LegendOption.OverlayChart` to `Ptr(true)`.
 
 ### Series Changes
 1. `SeriesList` construction is now type-specific. `NewSeriesListDataFromValues` and `NewSeriesFromValues` have been removed. Use type-specific constructors like `NewSeriesListX` instead (where `X` is the chart type). Though `Options` structs can be more easily created with helpers like `NewXChartOptionWithData`, reducing the need for manual `SeriesList` construction.

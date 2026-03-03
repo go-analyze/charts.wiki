@@ -15,7 +15,7 @@ This wiki complements the **[README](https://github.com/go-analyze/charts/blob/m
   - [Radar Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#radar-charts)
   - [Candlestick Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#candlestick-charts)
   - [Funnel Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#funnel-charts)
-  - [Heat Map Chart](https://github.com/go-analyze/charts/wiki/Feature-Overview#heat-map-charts)
+  - [Heat Map Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#heat-map-charts)
   - [Violin Charts](https://github.com/go-analyze/charts/wiki/Feature-Overview#violin-charts)
   - [Tables](https://github.com/go-analyze/charts/wiki/Feature-Overview#tables)
 * Common Chart Configuration
