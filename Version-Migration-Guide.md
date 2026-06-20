@@ -2,11 +2,68 @@ This guide details how to update between `go-analyze/charts` versions. To upgrad
 
 ## `v0.5.X` → `v0.6.X` PLANNED CHANGES:
 
-These are API changes expected in v0.6.0, if these are an issue or you have an opinion on these please open an Issue to discuss.
+These are API changes expected in v0.6.0 (still in-progress). If any of these are an issue, or you have an opinion on them, please open an [Issue](https://github.com/go-analyze/charts/issues) to discuss.
 
-* `Default` constants in `chartdraw` package currently marked for deprecation removed
-* `Font` removed from chart configuration structs: `BarChartOption`, `FunnelChartOption`, `HeatMapOption`, `HorizontalBarChartOption`, `LineChartOption`, `PieChartOption`, `RadarChartOption`, `ScatterChartOption` - Set the font on specific elements (like Series.Label or Title)
-* `YAxisOption.Formatter` removed in favor of `ValueFormatter` function.
+v0.6 removes the fields and functions that were deprecated during the v0.5 release cycle, and reworks bar charts, symbols, and label formatting. The tables below summarize each removal and its replacement, with details following.
+
+**Quick Reference:**
+
+| Removed | Replacement |
+|---|---|
+| `*ChartOption.Font` | Set the font on individual elements (`Label.FontStyle.Font`, `Title.FontStyle.Font`, etc.) or use `SetDefaultFont()` |
+| `FontOptionFunc()` | Set the font on individual elements or use `SetDefaultFont()` |
+| `XAxisOption.FontStyle` | `XAxisOption.LabelFontStyle` |
+| `YAxisOption.FontStyle` | `YAxisOption.LabelFontStyle` |
+| `YAxisOption.Formatter` | `YAxisOption.ValueFormatter` (function, no `{value}` placeholder) |
+| `XAxisOption.DataStartIndex` | Slice labels and series data together (e.g. `allLabels[2:]`, `data[2:]`) |
+| `HorizontalBarChartOption` | `BarChartOption` with `Horizontal: true` |
+| `NewHorizontalBarChartOptionWithData` | `NewBarChartOptionWithData` (set `Horizontal: true`) |
+| `Painter.HorizontalBarChart` | `Painter.BarChart` (with `Horizontal: true`) |
+| `HorizontalBarSeries` / `HorizontalBarSeriesList` | `BarSeries` / `BarSeriesList` |
+| `NewSeriesListHorizontalBar` | `NewSeriesListBar` (or `NewSeriesListGeneric(..., ChartTypeHorizontalBar)`) |
+| `BarChartOption.XAxis` | `BarChartOption.CategoryAxis` |
+| `BarChartOption.YAxis` | `BarChartOption.ValueAxis` |
+| `BarChartOption.BarWidth` | `BarChartOption.BarSize` (now a 0.0–1.0 slot ratio) |
+| `ChartOption.BarWidth` / `ChartOption.BarHeight` | `ChartOption.BarSize` (now a 0.0–1.0 slot ratio) |
+| `painter.Pin` | `painter.MarkPin` (pass `0` for rotation) |
+| `SeriesLabel.FormatTemplate` | `SeriesLabel.LabelFormatter` or `SeriesLabel.ValueFormatter` |
+| `PieChartOption.ValueFormatter` / `FunnelChartOption.ValueFormatter` | `SeriesList[*].Label.ValueFormatter` |
+| `SeriesTrendTypeAverage` | `SeriesTrendTypeSMA` (string `"average"` → `"sma"`) |
+| `SeriesTrendLine.Window` | `SeriesTrendLine.Period` |
+| `Symbol` (string shape type) | `SymbolShape` (shape) / `Symbol{Shape, Size}` (data-point config) |
+| `ScatterChartOption.SymbolSize` | `Symbol.Size` |
+| `Default` constants in `chartdraw` | Removed (were marked deprecated) |
+
+**Fonts:**
+* The `Font` field has been removed from all chart option structs (`BarChartOption`, `ChartOption`, `FunnelChartOption`, `HeatMapOption`, `HorizontalBarChartOption`, `LineChartOption`, `PieChartOption`, `RadarChartOption`, `ScatterChartOption`), along with the `FontOptionFunc()` modifier. Set the font on the specific elements that need it instead — e.g. `Series.Label.FontStyle.Font`, `Title.FontStyle.Font`, `Legend.FontStyle.Font`, `XAxis.LabelFontStyle.Font`, `YAxis[i].LabelFontStyle.Font` — or use `SetDefaultFont(font)` to change the global default.
+* `XAxisOption.FontStyle` and `YAxisOption.FontStyle` removed in favor of `LabelFontStyle`.
+
+**Axis & Label Formatting:**
+* `YAxisOption.Formatter` (a `{value}`-style string) removed in favor of the `ValueFormatter func(float64) string` function. The `{value}` placeholder is no longer supported; format the float directly.
+* `SeriesLabel.FormatTemplate` (with `{b}`/`{c}`/`{d}` placeholders) removed. Use `ValueFormatter` for simple number formatting, or `LabelFormatter func(index int, name string, value float64) (string, *LabelStyle)` for full control (`name` replaces `{b}`, `value` replaces `{c}`).
+* `PieChartOption.ValueFormatter` and `FunnelChartOption.ValueFormatter` removed. Set the formatter on each series label instead (`opt.SeriesList[i].Label.ValueFormatter = ...`).
+* `XAxisOption.DataStartIndex` removed. It only suppressed leading axis labels/ticks, not series data. Slice your labels and series data together (`allLabels[2:]`, `data[2:]`), or set the unwanted leading labels to empty strings to suppress them without shifting data.
+
+**Bar Charts (unified horizontal/vertical):**
+* `HorizontalBarChartOption`, `NewHorizontalBarChartOptionWithData`, and `Painter.HorizontalBarChart` removed. Horizontal bars now use `BarChartOption` with `Horizontal: true` and render through `Painter.BarChart`, so they gain `MarkPoint`, `RoundedBarCaps`, and right-side axis support.
+* `HorizontalBarSeries`, `HorizontalBarSeriesList`, and `NewSeriesListHorizontalBar` removed. `BarSeries`/`BarSeriesList` cover both orientations; orientation is the chart-level `BarChartOption.Horizontal` flag. Use `NewSeriesListBar` (or `NewSeriesListGeneric(values, ChartTypeHorizontalBar)` for the generic API).
+* `BarChartOption.XAxis` → `CategoryAxis` and `BarChartOption.YAxis` → `ValueAxis`. `CategoryAxisOption` is a type alias for `XAxisOption` and `ValueAxisOption` for `YAxisOption`, so existing values transfer directly. These describe the semantic role of the axis; the `Horizontal` flag decides where each renders.
+* The generic `ChartOption` API still uses the unchanged `ChartTypeHorizontalBar` constant, which dispatches to the unified renderer.
+
+**Bar Sizing (now slot ratios):**
+* `BarChartOption.BarWidth`, `ChartOption.BarWidth`, and `ChartOption.BarHeight` removed in favor of `BarSize`, which serves both orientations. `BarSize` is now a `float64` ratio of the category slot (0.0–1.0) rather than absolute pixels, so bars scale with chart size (consistent with candlestick `CandleWidth`). `0` keeps the auto-sized default.
+* `BarMargin` stays `*float64` but is now a slot ratio (0.0–1.0) rather than pixels; `nil` is the auto default, `0` removes the gap.
+* To reproduce an exact pixel size, divide by the rendered slot width: a 20px bar in a 100px slot with two series is `20 / (100/2) = 0.4`.
+
+**Symbols (now shape + size):**
+* `Symbol` is now a struct combining shape and size. The former `type Symbol string` (shape only) is renamed `SymbolShape`, and the constants (`SymbolNone`, `SymbolCircle`, `SymbolDot`, `SymbolSquare`, `SymbolDiamond`) are now typed `SymbolShape`. Set shape via `opt.Symbol.Shape = charts.SymbolCircle`, or both at once with `opt.Symbol = charts.Symbol{Shape: charts.SymbolCircle, Size: 4}`.
+* `ScatterChartOption.SymbolSize` removed; set the size through `Symbol.Size` instead (now also supports per-series sizing and a line-chart size override). `Symbol.Size` is the dot radius in pixels; `0` selects a chart-type default.
+* `LegendOption.Symbol` is now a `SymbolShape` (the legend renders at a fixed size). `SeriesMarkPoint.SymbolSize` is unchanged.
+
+**Other:**
+* `SeriesTrendTypeAverage` and `SeriesTrendLine.Window` removed. Use `SeriesTrendTypeSMA` (string `"sma"`, no longer `"average"`) with the `Period` field.
+* `painter.Pin` removed. Use `painter.MarkPin` and pass `0` for the new `rotationRadians` argument for byte-identical, downward-pointing output.
+* `Default` constants in the `chartdraw` package that were marked for deprecation have been removed.
 
 ## `v0.4.X` → `v0.5.X`
 
