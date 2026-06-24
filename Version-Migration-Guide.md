@@ -1,10 +1,6 @@
 This guide details how to update between `go-analyze/charts` versions. To upgrade, follow the steps for each version sequentially, starting from your current version. Older versions are at the bottom.
 
-## `v0.5.X` → `v0.6.X` PLANNED CHANGES:
-
-These are API changes expected in v0.6.0 (still in-progress). If any of these are an issue, or you have an opinion on them, please open an [Issue](https://github.com/go-analyze/charts/issues) to discuss.
-
-v0.6 removes the fields and functions that were deprecated during the v0.5 release cycle, and reworks bar charts, symbols, and label formatting. The tables below summarize each removal and its replacement, with details following.
+## `v0.5.X` → `v0.6.X`:
 
 **Quick Reference:**
 
@@ -32,7 +28,6 @@ v0.6 removes the fields and functions that were deprecated during the v0.5 relea
 | `SeriesTrendLine.Window` | `SeriesTrendLine.Period` |
 | `Symbol` (string shape type) | `SymbolShape` (shape) / `Symbol{Shape, Size}` (data-point config) |
 | `ScatterChartOption.SymbolSize` | `Symbol.Size` |
-| `Default` constants in `chartdraw` | Removed (were marked deprecated) |
 
 **Fonts:**
 * The `Font` field has been removed from all chart option structs (`BarChartOption`, `ChartOption`, `FunnelChartOption`, `HeatMapOption`, `HorizontalBarChartOption`, `LineChartOption`, `PieChartOption`, `RadarChartOption`, `ScatterChartOption`), along with the `FontOptionFunc()` modifier. Set the font on the specific elements that need it instead — e.g. `Series.Label.FontStyle.Font`, `Title.FontStyle.Font`, `Legend.FontStyle.Font`, `XAxis.LabelFontStyle.Font`, `YAxis[i].LabelFontStyle.Font` — or use `SetDefaultFont(font)` to change the global default.
@@ -63,7 +58,7 @@ v0.6 removes the fields and functions that were deprecated during the v0.5 relea
 **Other:**
 * `SeriesTrendTypeAverage` and `SeriesTrendLine.Window` removed. Use `SeriesTrendTypeSMA` (string `"sma"`, no longer `"average"`) with the `Period` field.
 * `painter.Pin` removed. Use `painter.MarkPin` and pass `0` for the new `rotationRadians` argument for byte-identical, downward-pointing output.
-* `Default` constants in the `chartdraw` package that were marked for deprecation have been removed.
+* Deprecated `Default*` constants in the `chartdraw` package have been removed. These were package-internal defaults not expected to be referenced externally, and leaving the corresponding field unset will produce the same result.
 
 ## `v0.4.X` → `v0.5.X`
 

@@ -15,3 +15,5 @@ If you're migrating, we'd love your feedback. Please [open an issue](https://git
 * `Font` configuration is no longer defined by top-level fields in `Style`. Instead, you must initialize a `FontStyle` struct to define font properties (see PR [#15](https://github.com/go-analyze/charts/pull/15)).
 
 * `drawing.ColorFromRGB` has been removed. Use `drawing.ColorFromRGBA` to parse both RGB and RGBA color strings. For more flexibility, `charts.ParseColor` accepts RGB, RGBA, hex values, and common color names. (See [this commit](https://github.com/go-analyze/charts/commit/4f84a1d63ffbac53488ffde8ef701a4fc53ecf2d#diff-f4a08e7168c60513392203fac76f80b8880c661ebed1dfa982f0fa842f38c148))
+
+* Several deprecated `Default*` constants have been removed from the `chartdraw` package (for example `DefaultStrokeWidth`, `DefaultDotWidth`, `DefaultDPI`, `DefaultBackgroundStrokeWidth`, `DefaultCanvasStrokeWidth`, `DefaultYAxisMargin`, and `DefaultXAxisMargin`). These were internal defaults not expected to be referenced externally, and leaving the matching field unset produces the same rendering. If you referenced one of these constants, simply stop setting that field.
